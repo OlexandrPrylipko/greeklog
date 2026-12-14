@@ -32,9 +32,18 @@ button:focus-visible,select:focus-visible{outline:2px solid #6aa8ff;outline-offs
 
 <style>
 .app{display:flex;flex-direction:column;min-height:100%;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:10px calc(var(--gx) - 10px) 8px}
+.top{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;padding:10px calc(var(--gx) - 10px) 8px}
 .ico{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);border-radius:10px}
 .ico svg{width:24px;height:24px}
+.topr{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.top>.ico:first-child{justify-self:start}
+.timer{display:flex;align-items:center;gap:5px;height:32px;padding:0 9px 0 5px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.timer svg{width:20px;height:20px;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:4}
+.timer .tr0{stroke:var(--line)}
+.timer .tr1{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:94.25;transition:stroke-dashoffset .4s}
+.timer.goal{border-color:var(--ok);color:var(--ok)}
+.timer.paused span{opacity:.55}
 .count{display:flex;justify-content:center;align-items:center;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;background:var(--card);border:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
 .chip b{font-weight:600}
@@ -61,7 +70,8 @@ button:focus-visible,select:focus-visible{outline:2px solid #6aa8ff;outline-offs
       <span class="chip" title="Зроблено сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b id="cDone">0</b><i class="of">/ <span id="cTotal">0</span></i></span>
       <span class="chip x" title="Не пам'ятаю сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><b id="cWrong">0</b></span>
     </div>
-    <button class="ico" id="gear" aria-label="Налаштування"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <div class="topr"><button class="timer" id="timer" title="Час занять сьогодні"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="tr0"/><circle cx="18" cy="18" r="15" class="tr1" id="timerRing"/></svg><span id="timerT">3:00:00</span></button>
+    <button class="ico" id="gear" aria-label="Налаштування"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   </div>
   <div class="bar"><i id="bar"></i></div>
 
@@ -114,7 +124,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #6aa8ff;outline-offs
   <div class="stage" id="stage"></div>
 
 <style>
-.acts{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom) - var(--vgap,0px));display:flex;justify-content:center;gap:28px;padding:10px 0 10px;background:linear-gradient(transparent,var(--bg) 30%)}
+.acts{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:28px;padding:10px 0 10px;background:linear-gradient(transparent,var(--bg) 30%)}
 .acts[hidden]{display:none}
 .view[hidden]{display:none}
 .ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);z-index:60;transform:translateY(-80px);opacity:0;box-shadow:0 4px 16px rgba(0,0,0,.25)}
@@ -184,11 +194,78 @@ body.locked{overflow:hidden}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .crow .stack{grid-column:1/-1;height:8px}
 .crow small{color:var(--mute);font-variant-numeric:tabular-nums}
-.tabs{position:fixed;left:0;right:0;bottom:calc(0px - var(--vgap,0px));display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:4px 0 env(safe-area-inset-bottom);z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:4px 0 env(safe-area-inset-bottom);z-index:5}
 .tabs button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--mute);font-size:11px;min-height:50px}
 .tabs svg{width:24px;height:24px}
 .tabs .on{color:var(--ink)}
 .vwrap{padding:16px 16px 100px;display:flex;flex-direction:column;gap:12px}
+#lMenu,#lBuild,#lEx{display:flex;flex-direction:column;gap:12px}
+#lEx[hidden]{display:none}
+.lmode{gap:14px;min-height:72px;padding:12px 16px}
+.lmode .lico{font-size:34px;line-height:1;flex:none;width:40px;text-align:center}
+.lmode .mt{flex:1;gap:2px}
+.lmode.full{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-bottom-color:color-mix(in srgb,var(--ok) 60%,var(--line))}
+.lmode.full small{color:var(--ok)}
+.ldone{color:var(--ok);font-weight:700;font-size:18px}
+.lprog{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;flex:none}
+.xq{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-height:120px;justify-content:center;padding:8px 0}
+.xword{font-size:clamp(24px,6vw,32px);font-weight:500;line-height:1.25}
+.xphrase{font-size:clamp(20px,5vw,26px);line-height:1.4}
+.xphrase .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--mute);color:transparent}
+.donebox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;width:100%;box-sizing:border-box;padding:22px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.bdone[hidden],.bbox[hidden],.bprompt[hidden]{display:none!important}
+.donebox .dtext{align-items:center;margin-top:4px}
+.dscore{font-size:18px;font-weight:600;color:var(--ok);margin-top:-4px}
+.xq{min-height:0!important;padding:0!important}
+.qbox{min-height:150px;justify-content:center;gap:6px}
+.bprompt .qbox{min-height:110px;font-weight:400}
+.qbox .bigsay svg{background:var(--bg)}
+.xopts[hidden]{display:none}
+.dtext{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:15px;line-height:1.4}
+.dtext p{margin:0}
+.dtext p:first-child{color:var(--ink)}
+#bAns[hidden],#bRes[hidden]{display:none!important}
+.xsub{color:var(--mute);font-size:15px}
+.xopts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.xopts.x3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xopt{font:inherit;font-size:17px;min-height:60px;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere}
+.xopts.x3 .xopt{font-size:26px}
+.xopt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.xopt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.xopt[disabled]{cursor:default}
+#xRes{border:1px solid var(--line);border-radius:14px;padding:12px 10px 12px 16px;background:var(--card);box-sizing:border-box}
+#xRes.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+#xRes.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.bres small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.bigsay{display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);font-size:14px}
+.bigsay svg{width:64px;height:64px;padding:16px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-sizing:content-box}
+.bigsay.on svg{color:var(--ok)}
+.bigsay span{color:var(--mute)}
+#lMenu[hidden],#lBuild[hidden],.bres[hidden]{display:none}
+.lhead{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px;margin:-6px 0 0 -10px}
+.lhead b{font-size:18px;font-weight:600}
+.lcount{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.bprompt{font-size:clamp(20px,5vw,26px);font-weight:500;line-height:1.3;padding:0}
+.bans{min-height:76px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:12px;border:2px dashed var(--line);border-radius:16px}
+.bans.ok{border-color:var(--ok);border-style:solid}
+.bans.bad{border-color:var(--bad);border-style:solid}
+.bbox{min-height:76px;padding:12px;border:2px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center}
+.bbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.chip2{font:inherit;font-size:18px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.chip2:active{transform:translateY(1px)}
+.chip2.used{display:none}
+.bbank.done{display:none}
+.bans.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.bres{width:100%;display:flex;align-items:center;gap:10px;padding:0 2px}
+.bres .say{position:static;flex:none}
+.bres div{flex:1}
+.bres b{display:block;margin-bottom:2px}
+.bres.ok b{color:var(--ok)}
+.bres.bad b{color:var(--bad)}
+.bres span{font-size:17px}
+.bacts .primary{width:100%}
+.bacts .primary[disabled]{opacity:.4}
 .vt{font-size:22px;font-weight:600;margin:4px 0}
 .sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;color:var(--mute)}
 .sbox svg{width:20px;height:20px;flex:none}
@@ -230,6 +307,30 @@ body.locked{overflow:hidden}
       <ul class="list" id="qList"></ul>
     </div>
   </div>
+  <div id="vLearn" class="view" hidden>
+    <div class="vwrap">
+      <div id="lMenu">
+        <h2 class="vt">Навчання</h2>
+        <p class="muted" id="lPlan"></p>
+        <div class="menu" id="lModes"></div>
+      </div>
+      <div id="lBuild" hidden>
+        <div class="lhead"><button class="ico" id="bBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="bTitle">Склади фразу</b><span class="lcount" id="bCount"></span></div>
+        <div class="bprompt" id="bPrompt"></div>
+        <div class="bans" id="bAns"></div>
+        <div class="bdone" id="bDone" hidden></div>
+        <div class="bbox"><div class="bbank" id="bBank"></div><div class="bres" id="bRes" hidden></div></div>
+        <div class="bacts"><button class="primary" id="bCheck">Перевірити</button></div>
+      </div>
+      <div id="lEx" hidden>
+        <div class="lhead"><button class="ico" id="xBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="xTitle"></b><span class="lcount" id="xCount"></span></div>
+        <div class="xq" id="xQ"></div>
+        <div class="xopts" id="xOpts"></div>
+        <div class="bres xres" id="xRes" hidden></div>
+        <div class="bacts"><button class="primary" id="xNext" hidden>Далі</button></div>
+      </div>
+    </div>
+  </div>
   <div id="vAdd" class="view" hidden>
     <form class="vwrap" id="addForm">
       <h2 class="vt">Нова картка</h2>
@@ -244,8 +345,9 @@ body.locked{overflow:hidden}
   <nav class="tabs">
     <button data-v="vStats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Статистика</span></button>
     <button data-v="vSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Пошук</span></button>
-    <button data-v="vHome" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg><span>Картки</span></button>
     <button data-v="vAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M12 8v8M8 12h8"/></svg><span>Додати</span></button>
+    <button data-v="vHome" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg><span>Картки</span></button>
+    <button data-v="vLearn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Навчання</span></button>
   </nav>
 </div>
 
@@ -374,7 +476,7 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.1.9';
+const VERSION='0.1.17';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
 
@@ -425,7 +527,7 @@ async function pull(){
   if(error){syncErr=true;renderAccount();return}
   if(!data){await push();return}
   const cloudT=new Date(data.updated_at).getTime(),localT=S.updatedAt||0;
-  if(S.source==='demo'||S.source==='new'||cloudT>localT){S=data.data;S.updatedAt=cloudT;migrate();save(true);render();if(!$('vStats').hidden)renderStats()}
+  if(S.source==='demo'||S.source==='new'||cloudT>localT){const lt=S.time;S=data.data;if(lt&&(!S.time||(S.time.date===lt.date&&S.time.sec<lt.sec)||S.time.date<lt.date))S.time=lt;S.updatedAt=cloudT;migrate();save(true);render();if(!$('vStats').hidden)renderStats()}
   else if(cloudT<localT){await push();return}
   syncErr=false;lastSync=Date.now();renderAccount();
 }
@@ -578,7 +680,7 @@ function mergeWords(list,deck,kind){
   const keep=new Set(list.map(w=>w.id));
   const srcOf=w=>w.src||(w.custom?'':(w.cat==='words'?'w':w.cat==='phrases'?'p':''));
   const gone=S.words.filter(w=>!w.custom&&srcOf(w)===kind&&!keep.has(w.id)).map(w=>w.id);
-  if(gone.length){const g=new Set(gone);S.words=S.words.filter(w=>!g.has(w.id));for(const k of Object.keys(S.cards))if(g.has(k.split(':')[0]))delete S.cards[k]}
+  if(gone.length){const g=new Set(gone);S.words=S.words.filter(w=>!g.has(w.id));for(const k of Object.keys(S.cards))if(g.has(k.split(':')[0]))delete S.cards[k];if(S.build)for(const id of gone)delete S.build[id];if(S.ex)for(const m in S.ex)for(const id of gone)delete S.ex[m][id]}
   return {added,removed:gone.length};
 }
 function applySync(rows,kind){
@@ -718,8 +820,261 @@ function doSearch(){
 }
 $('q').oninput=doSearch;
 $('qList').onclick=e=>{const b=e.target.closest('.say');if(b)speak(b.dataset.gr,b)};
+/* ---------- Навчання ---------- */
+const PREVIEW_PHRASES=[['Είμαι στο σπίτι','Я вдома'],['Η μητέρα είναι στο σπίτι','Мама вдома'],['Εγώ μένω στην Πάφο','Я живу в Пафосі'],['Τη Δευτέρα δουλεύω από το σπίτι','У понеділок я працюю вдома'],['Μου αρέσουν τα ελληνικά τραγούδια','Мені подобаються грецькі пісні'],['Ο καφές εδώ είναι καλός','Кава тут хороша']];
+const PREVIEW_WORDS=[['το σπίτι','Будинок',''],['η μητέρα','Мама',''],['ο φίλος','Друг',''],['το νερό','Вода',''],['η θάλασσα','Море',''],['ο καφές','Кава',''],['δουλεύω','Я працюю','Теперішній час'],['δουλεύεις','Ти працюєш','Теперішній час'],['δούλεψα','Я працював','Минулий час'],['θα δουλέψω','Я працюватиму','Майбутній час'],['θα δουλέψεις','Ти працюватимеш','Майбутній час'],['θα γράψω','Я напишу','Майбутній час'],['δουλεύουμε','Ми працюємо','Теперішній час'],['γράφω','Я пишу','Теперішній час'],['γράφεις','Ти пишеш','Теперішній час'],['έγραψα','Я написав','Минулий час']];
+const MODES=[
+  {id:'build',ico:'🧩',title:'Склади фразу',desc:'Збери фразу з грецьких слів',q:10,kind:'build',src:'p'},
+  {id:'listen',ico:'🎧',title:'Аудіювання',desc:'Прослухай і обери переклад',q:10,kind:'mcq',src:'w'},
+  {id:'choose',ico:'🔤',title:'Вибери переклад',desc:'Слово і 4 варіанти',q:10,kind:'mcq',src:'w'},
+  {id:'gender',ico:'🏷️',title:'Рід іменника',desc:'ο, η чи το?',q:10,kind:'mcq',src:'n'},
+  {id:'conj',ico:'🔁',title:'Відмінювання',desc:'Обери форму дієслова',q:10,kind:'mcq',src:'v'},
+  {id:'gap',ico:'🕳️',title:'Встав пропущене слово',desc:'Фраза з пропуском',q:8,kind:'mcq',src:'p'},
+  {id:'dict',ico:'🎙️',title:'Диктант',desc:'Прослухай і склади фразу',q:5,kind:'build',src:'p'},
+];
+const modeOf=id=>MODES.find(m=>m.id===id);
+const toks=s=>s.trim().split(/\s+/).filter(Boolean);
+const normTok=t=>norm(t).replace(/[.,;!?·«»"“”—–-]+$/,'').replace(/^[«"“(]+/,'');
+const stripP=t=>t.replace(/[.,;!?·«»"“”—–)]+$/,'').replace(/^[«"“(]+/,'');
+/* pools */
+function phrasePool(){
+  let pool=S.words.filter(w=>(w.src==='p'||w.cat==='phrases')&&toks(w.gr).length>=3).map(w=>({id:w.id,gr:w.gr,ua:w.ua}));
+  if(!pool.length&&!sb)pool=PREVIEW_PHRASES.map(([g,u])=>({id:'pv'+hash(g),gr:g,ua:u}));
+  return pool;
+}
+function wordPool(){
+  let pool=S.words.filter(w=>!(w.src==='p'||w.cat==='phrases')).map(w=>({id:w.id,gr:w.gr,ua:w.ua,tense:w.tense||''}));
+  if(!pool.length&&!sb)pool=PREVIEW_WORDS.map(([g,u,t])=>({id:'pw'+hash(g+u),gr:g,ua:u,tense:t}));
+  return pool;
+}
+function nounPool(){const out=[];for(const w of wordPool()){const m=w.gr.split(' / ')[0].trim().match(/^(ο|η|το)\s+(\S.*)$/i);if(m&&!/\s/.test(m[2].trim()))out.push({...w,art:m[1].toLowerCase(),noun:m[2].trim()})}return out}
+const verbPool=()=>wordPool().filter(w=>w.tense);
+function poolFor(m){const s=modeOf(m).src;return s==='p'?phrasePool():s==='n'?nounPool():s==='v'?verbPool():wordPool()}
+/* spaced repetition per exercise */
+function exStore(m){if(m==='build'){S.build=S.build||{};return S.build}S.ex=S.ex||{};return S.ex[m]=S.ex[m]||{}}
+function exDayN(){const t=today();if(!S.exDay||S.exDay.date!==t)S.exDay={date:t,n:{},r:{}};S.exDay.r=S.exDay.r||{};return S.exDay.n}
+const exDayR=()=>(exDayN(),S.exDay.r);
+function exPick(m,pool,n){
+  const st=exStore(m),t=today(),due=[],fresh=[];
+  for(const p of pool){const s=st[p.id];if(!s||!s.seen)fresh.push(p);else if(s.due<=t)due.push([p,s.l])}
+  return [...shuffle(due.filter(x=>x[1]<=1)).map(x=>x[0]),...shuffle(due.filter(x=>x[1]>1)).map(x=>x[0]),...shuffle(fresh)].slice(0,n);
+}
+function exAnswer(m,id,ok,first){ // 5 first-try wins = mastered
+  const st=exStore(m),s=st[id]||(st[id]={l:0,due:'',seen:false,n:0}),t=today();
+  s.seen=true;s.n=(s.n||0)+1;
+  if(ok&&first){s.l=Math.min(5,s.l+1);s.due=addDays(t,INT[s.l])}else if(ok){s.due=addDays(t,1)}else{s.l=0;s.due=t}
+  const d=exDayN();d[m]=(d[m]||0)+1;if(ok){const r=exDayR();r[m]=(r[m]||0)+1}save();
+}
+const exLeft=m=>Math.max(0,modeOf(m).q-(exDayN()[m]||0));
+const exAvail=m=>exPick(m,poolFor(m),1e9).length;
+const pickN=(arr,n)=>shuffle([...arr]).slice(0,n);
+function distinctOpts(correct,cands,n){const seen=new Set([norm(correct)]),out=[];for(const c of shuffle([...cands])){const k=norm(c);if(!c||seen.has(k))continue;seen.add(k);out.push(c);if(out.length>=n)break}return out}
+/* menu */
+function buildMenu(){
+  const d=exDayN();let doneModes=0;
+  $('lModes').innerHTML=MODES.map(m=>{
+    const has=poolFor(m.id).length>0,done=Math.min(d[m.id]||0,m.q),full=has&&(done>=m.q||!exAvail(m.id));if(full)doneModes++;
+    const info=!has?'Немає даних — синхронізуй словник':full?'Готово на сьогодні':m.desc;
+    const right=full?'<span class="ldone">✓</span>':has?`<span class="lprog">${done}/${m.q}</span>`:'';
+    return `<button class="mrow lmode${full?' full':''}" data-m="${m.id}"><span class="lico">${m.ico}</span><span class="mt"><span>${esc(m.title)}</span><small>${esc(info)}</small></span>${right}</button>`}).join('');
+  $('lPlan').textContent=`План на день ≈ 10–15 хв · виконано ${doneModes} з ${MODES.length}`;
+}
+$('lModes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=modeOf(b.dataset.m);m.kind==='build'?startBuild(m.id,false):startEx(m.id,false)};
+const backToMenu=()=>{$('lBuild').hidden=true;$('lEx').hidden=true;$('lMenu').hidden=false;try{speechSynthesis.cancel()}catch(e){}buildMenu()};
+function doneText(m,right,total,practice,nothing){
+  const left=practice?0:Math.min(exLeft(m),exAvail(m));
+  const dn=exDayN()[m]||0,dr=exDayR()[m]||0;
+  return {title:nothing?'На сьогодні все 🎉':'Готово!',score:practice?`Правильно: ${right} з ${total}`:dn?`Сьогодні правильно: ${dr} з ${dn}`:'',
+    body:left?[`На сьогодні лишилось ще ${left}.`]:['Норму на сьогодні виконано ✓','Повертайся завтра.','Або потренуйся ще — це не вплине на розклад повторень.'],
+    btn:left?'Продовжити':'Потренуватись ще',practice:!left};
+}
+const doneBox=t=>`<div class="donebox"><div class="xword">${esc(t.title)}</div>${t.score?`<div class="dscore">${esc(t.score)}</div>`:''}<div class="dtext">${t.body.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`;
+/* ---- build-type: Склади фразу / Диктант ---- */
+const B={mode:'build',list:[],i:0,ans:[],bank:[],checked:false,right:0,tries:0,practice:false};const MAX_TRIES=3;
+function startBuild(m,practice){
+  B.mode=m;B.practice=!!practice;const pool=phrasePool();
+  B.list=B.practice?pickN(pool,modeOf(m).q):exPick(m,pool,exLeft(m));B.i=0;B.right=0;
+  $('bTitle').textContent=modeOf(m).title;
+  $('lMenu').hidden=true;$('lEx').hidden=true;$('lBuild').hidden=false;
+  $('bDone').hidden=true;$('bPrompt').hidden=false;document.querySelector('.bbox').hidden=false;
+  if(!pool.length){$('bPrompt').textContent='Поки немає фраз для вправи';$('bAns').hidden=true;$('bBank').innerHTML='<p class="muted">Синхронізуй фрази в ⚙ і познач у таблиці вивчені (колонка F).</p>';$('bCount').textContent='';$('bCheck').hidden=true;$('bRes').hidden=true;return}
+  if(!B.list.length){showBuildDone(true);return}
+  $('bAns').hidden=false;$('bCheck').hidden=false;nextBuild();
+}
+function showBuildDone(nothing){
+  const t=doneText(B.mode,B.right,B.list.length,B.practice,nothing);
+  const box=document.querySelector('.bbox');box.style.minHeight='';$('bAns').style.minHeight='';
+  $('bAns').hidden=true;$('bRes').hidden=true;$('bCount').textContent='';
+  $('bPrompt').hidden=true;box.hidden=true;$('bAns').innerHTML='';$('bBank').innerHTML='';
+  $('bDone').innerHTML=doneBox(t);$('bDone').hidden=false;
+  $('bCheck').hidden=false;$('bCheck').disabled=false;$('bCheck').textContent=t.btn;$('bCheck').onclick=()=>startBuild(B.mode,t.practice);
+}
+function dealBank(prev){
+  const t=toks(B.list[B.i].gr);let order,k=0;
+  do{order=shuffle(t.map((x,i)=>i));k++}
+  while(t.length>1&&k<30&&(order.every((x,i)=>x===i)||(prev&&order.every((x,i)=>t[x]===prev[i]))));
+  B.bank=order.map(i=>({w:t[i],used:false}));B.ans=[];
+}
+function nextBuild(){
+  if(B.i>=B.list.length){showBuildDone(false);return}
+  const {gr,ua}=B.list[B.i];
+  B.checked=false;B.tries=0;dealBank(null);
+  $('bDone').hidden=true;$('bPrompt').hidden=false;document.querySelector('.bbox').hidden=false;
+  $('bCount').textContent=`${B.i+1} / ${B.list.length}`;
+  if(B.mode==='dict'){$('bPrompt').innerHTML=`<div class="donebox qbox"><button class="bigsay" id="bSay">${IC.spk}<span>Прослухати ще раз</span></button></div>`;$('bSay').onclick=()=>speak(gr,$('bSay'));speak(gr)}
+  else $('bPrompt').innerHTML=`<div class="donebox qbox"><div class="xphrase">${esc(ua)}</div></div>`;
+  $('bRes').hidden=true;$('bAns').className='bans';
+  $('bCheck').textContent='Перевірити';$('bCheck').onclick=checkBuild;
+  const box=document.querySelector('.bbox');box.style.minHeight='';$('bAns').style.minHeight='';
+  drawBuild();
+  const hh=Math.max(76,box.offsetHeight);box.style.minHeight=hh+'px';$('bAns').style.minHeight=hh+'px';
+}
+function drawBuild(){
+  $('bAns').innerHTML=B.ans.map((bi,k)=>`<button class="chip2" data-a="${k}" lang="el">${esc(B.bank[bi].w)}</button>`).join('');
+  $('bBank').innerHTML=B.bank.map((c,i)=>`<button class="chip2${c.used?' used':''}" data-b="${i}" lang="el">${esc(c.w)}</button>`).join('');
+  $('bBank').classList.toggle('done',B.bank.every(c=>c.used));
+  $('bCheck').disabled=!B.checked&&B.ans.length!==B.bank.length;
+}
+$('bBank').onclick=e=>{const c=e.target.closest('[data-b]');if(!c||B.checked)return;const i=+c.dataset.b;if(B.bank[i].used)return;B.bank[i].used=true;B.ans.push(i);$('bAns').className='bans';drawBuild()};
+$('bAns').onclick=e=>{const c=e.target.closest('[data-a]');if(!c||B.checked)return;const k=+c.dataset.a;B.bank[B.ans[k]].used=false;B.ans.splice(k,1);$('bAns').className='bans';drawBuild()};
+function checkBuild(){
+  const {gr,ua,id}=B.list[B.i];
+  const got=B.ans.map(i=>normTok(B.bank[i].w)).join(' '),want=toks(gr).map(normTok).join(' ');
+  const ok=got===want;B.tries++;
+  if(!ok&&B.tries<MAX_TRIES){
+    const left=MAX_TRIES-B.tries;
+    $('bAns').className='bans bad';void $('bAns').offsetWidth;$('bAns').classList.add('shake');
+    $('bRes').className='bres bad';
+    $('bRes').innerHTML=`<div><b>Не зовсім, спробуй ще</b><span>${left===1?'Лишилась 1 спроба':'Лишилось '+left+' спроби'}</span></div>`;
+    $('bRes').hidden=false;
+    setTimeout(()=>{if(B.checked)return;dealBank(B.bank.map(c=>c.w));$('bAns').className='bans';drawBuild()},650);return;
+  }
+  B.checked=true;if(ok)B.right++;
+  if(!B.practice)exAnswer(B.mode,id,ok,B.tries===1);
+  $('bAns').className='bans '+(ok?'ok':'bad');
+  $('bRes').className='bres '+(ok?'ok':'bad');
+  $('bRes').innerHTML=`<div><b>${ok?(B.tries===1?'Правильно!':'Правильно, з '+B.tries+'-ї спроби!'):'Спроби закінчились. Правильно так:'}</b><span lang="el">${esc(gr)}</span>${B.mode==='dict'?`<small>${esc(ua)}</small>`:''}</div><button class="say" aria-label="Озвучити">${IC.spk}</button>`;
+  $('bRes').hidden=false;
+  const s=$('bRes').querySelector('.say');s.onclick=()=>speak(gr,s);
+  $('bCheck').disabled=false;$('bCheck').textContent='Далі';$('bCheck').onclick=()=>{B.i++;nextBuild()};
+}
+$('bBack').onclick=backToMenu;
+/* ---- multiple-choice exercises ---- */
+const X={mode:'',list:[],i:0,right:0,practice:false,item:null,answered:false};
+/* «з підвохом»: схожі слова, які легко сплутати */
+const GAP_GROUPS=[
+  ['στο','στη','στην','στον','στα','στους','στις','σε','από','με','για'],
+  ['ο','η','το','οι','τα','τον','την','τη','τους','τις','του','της','των'],
+  ['εγώ','εσύ','αυτός','αυτή','αυτό','εμείς','εσείς','αυτοί','αυτές','αυτά'],
+  ['μου','σου','του','της','μας','σας','τους'],
+  ['είμαι','είσαι','είναι','είμαστε','είστε','ήμουν','ήταν','θα είμαι'],
+  ['έχω','έχεις','έχει','έχουμε','έχετε','έχουν','είχα','είχε'],
+  ['αρέσει','αρέσουν','άρεσε','άρεσαν','αρέσω'],
+  ['και','αλλά','ή','που','πού','πως','πώς','ότι','όταν','αν'],
+  ['εδώ','εκεί','τώρα','μετά','πριν','πάντα','ποτέ','σήμερα','αύριο','χθες'],
+  ['πολύ','πολλά','πολλή','πολλοί','λίγο','λίγα','καλά','καλό','καλός','καλή'],
+  ['τη Δευτέρα','την Τρίτη','την Τετάρτη','την Πέμπτη','την Παρασκευή','το Σάββατο','την Κυριακή'],
+];
+function gapConfusers(ans,id){
+  const n=norm(ans),out=[];
+  for(const g of GAP_GROUPS)if(g.some(x=>norm(x)===n))out.push(...g.filter(x=>norm(x)!==n&&!/\s/.test(x)));
+  if(n.length>=3){ // та сама основа або те саме закінчення
+    const all=new Set();
+    for(const p of phrasePool())for(const x of toks(p.gr))all.add(stripP(x));
+    for(const wd of wordPool())for(const x of toks(wd.gr.split(' / ')[0]))all.add(stripP(x));
+    const pre=n.slice(0,3),suf=n.slice(-2);
+    for(const x of all){const k=norm(x);if(k===n||k.length<3)continue;
+      if(k.slice(0,3)===pre||(k.slice(-2)===suf&&Math.abs(k.length-n.length)<=2))out.push(x)}
+  }
+  return out;
+}
+function makeItem(m,w){
+  const words=wordPool();
+  if(m==='listen'||m==='choose'){
+    return {opts:shuffle([w.ua,...distinctOpts(w.ua,words.map(x=>x.ua),3)]),ans:w.ua,say:w.gr,auto:m==='listen',
+      q:m==='listen'?`<button class="bigsay" id="xSay">${IC.spk}<span>Прослухати ще раз</span></button>`:`<div class="xword" lang="el">${esc(w.gr)}</div>${w.tense?`<div class="xsub">${esc(w.tense)}</div>`:''}`,
+      fb:`<span lang="el">${esc(w.gr)}</span> — ${esc(w.ua)}`,optLang:'uk'};
+  }
+  if(m==='gender')return {opts:shuffle(['ο','η','το']),ans:w.art,say:w.art+' '+w.noun,q:`<div class="xword" lang="el">${esc(w.noun)}</div><div class="xsub">${esc(w.ua)}</div>`,fb:`<span lang="el">${esc(w.art+' '+w.noun)}</span> — ${esc(w.ua)}`,optLang:'el',row:true};
+  if(m==='conj'){
+    // з підвохом: якщо правильна форма з θα — усі варіанти теж з θα; якщо без — жодного з θα
+    const tha=x=>/^θα\s/i.test(x),bare=x=>x.replace(/^θα\s+/i,'');
+    const stem=x=>norm(bare(x)).slice(0,3);
+    const verbs=verbPool().filter(x=>x.id!==w.id),same=verbs.filter(x=>stem(x.gr)===stem(w.gr));
+    let pools;
+    if(tha(w.gr))pools=[same.filter(x=>tha(x.gr)).map(x=>x.gr),verbs.filter(x=>tha(x.gr)).map(x=>x.gr),same.filter(x=>!tha(x.gr)&&!/теп/i.test(x.tense)).map(x=>'θα '+x.gr),verbs.filter(x=>!/теп/i.test(x.tense)).map(x=>'θα '+bare(x.gr))];
+    else pools=[same.filter(x=>!tha(x.gr)).map(x=>x.gr),verbs.filter(x=>!tha(x.gr)&&x.tense===w.tense).map(x=>x.gr),verbs.filter(x=>!tha(x.gr)).map(x=>x.gr),verbs.map(x=>bare(x.gr))];
+    let d=[];for(const pl of pools){if(d.length>=3)break;d=d.concat(distinctOpts(w.gr,pl.filter(g=>!d.some(y=>norm(y)===norm(g))),3-d.length))}
+    return {opts:shuffle([w.gr,...d]),ans:w.gr,say:w.gr,q:`<div class="xword">${esc(w.ua)}</div><div class="xsub">${esc(w.tense)}</div>`,fb:`<span lang="el">${esc(w.gr)}</span> — ${esc(w.ua)}`,optLang:'el'};
+  }
+  if(m==='gap'){
+    const t=toks(w.gr),idx=t.map((x,i)=>i).filter(i=>normTok(t[i]).length>=2);
+    const scored=idx.map(i=>[i,gapConfusers(stripP(t[i]),w.id).length]);
+    const best=scored.filter(x=>x[1]>=3),pick=(best.length?best:scored);
+    const k=pick.length?pick[Math.floor(Math.random()*pick.length)][0]:0,ans=stripP(t[k]),suffix=t[k].slice(t[k].indexOf(ans)+ans.length);
+    let d=distinctOpts(ans,gapConfusers(ans,w.id),3);
+    if(d.length<3){const others=phrasePool().filter(p=>p.id!==w.id).flatMap(p=>toks(p.gr).map(stripP)).filter(x=>normTok(x).length>=2);d=d.concat(distinctOpts(ans,others.filter(x=>!d.includes(x)),3-d.length))}
+    const cap=/^\p{Lu}/u.test(ans),fix=x=>cap?x.charAt(0).toUpperCase()+x.slice(1):x.toLowerCase();
+    const opts=shuffle([ans,...d.map(fix)]);
+    const shown=t.map((x,i)=>i===k?`<span class="gap">____</span>${esc(suffix)}`:esc(x)).join(' ');
+    return {opts,ans,say:w.gr,q:`<div class="xphrase" lang="el">${shown}</div><div class="xsub">${esc(w.ua)}</div>`,fb:`<span lang="el">${esc(w.gr)}</span>`,optLang:'el'};
+  }
+
+}
+function startEx(m,practice){
+  X.mode=m;X.practice=!!practice;const pool=poolFor(m);
+  X.list=X.practice?pickN(pool,modeOf(m).q):exPick(m,pool,exLeft(m));X.i=0;X.right=0;
+  $('xTitle').textContent=modeOf(m).title;
+  $('lMenu').hidden=true;$('lBuild').hidden=true;$('lEx').hidden=false;
+  if(!pool.length){$('xQ').innerHTML='<div class="xword">Поки немає даних</div><p class="muted">Синхронізуй словник у ⚙.</p>';$('xOpts').innerHTML='';$('xRes').hidden=true;$('xNext').hidden=true;$('xCount').textContent='';return}
+  if(!X.list.length){showExDone(true);return}
+  showEx();
+}
+function showEx(){
+  if(X.i>=X.list.length){showExDone(false);return}
+  const it=X.item=makeItem(X.mode,X.list[X.i]);X.answered=false;
+  $('xCount').textContent=`${X.i+1} / ${X.list.length}`;
+  $('xQ').classList.remove('isdone');$('xOpts').hidden=false;$('xQ').innerHTML=`<div class="donebox qbox">${it.q}</div>`;
+  $('xOpts').className='xopts'+(it.row?' x3':'');
+  $('xOpts').innerHTML=it.opts.map((o,i)=>`<button class="xopt" data-o="${i}" lang="${it.optLang}">${esc(o)}</button>`).join('');
+  $('xRes').hidden=true;$('xNext').hidden=true;
+  const s=$('xSay');if(s)s.onclick=()=>speak(it.say,s);
+  if(it.auto)speak(it.say);
+}
+$('xOpts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||X.answered)return;X.answered=true;
+  const it=X.item,ok=norm(it.opts[+b.dataset.o])===norm(it.ans);if(ok)X.right++;
+  [...$('xOpts').children].forEach((c,i)=>{if(norm(it.opts[i])===norm(it.ans))c.classList.add('ok');else if(c===b)c.classList.add('bad');c.disabled=true});
+  if(!X.practice)exAnswer(X.mode,X.list[X.i].id,ok,true);
+  $('xRes').className='bres xres '+(ok?'ok':'bad');
+  $('xRes').innerHTML=`<div><b>${ok?'Правильно!':'Ні, правильно так:'}</b><span>${it.fb}</span></div><button class="say" aria-label="Озвучити">${IC.spk}</button>`;
+  $('xRes').hidden=false;const s=$('xRes').querySelector('.say');s.onclick=()=>speak(it.say,s);
+  $('xNext').hidden=false;$('xNext').textContent='Далі';$('xNext').onclick=()=>{X.i++;showEx()};
+};
+function showExDone(nothing){
+  const t=doneText(X.mode,X.right,X.list.length,X.practice,nothing);
+  $('xCount').textContent='';$('xQ').innerHTML=doneBox(t);$('xQ').classList.add('isdone');$('xOpts').hidden=true;
+  $('xOpts').innerHTML='';$('xRes').hidden=true;$('xNext').hidden=false;$('xNext').textContent=t.btn;$('xNext').onclick=()=>startEx(X.mode,t.practice);
+}
+$('xBack').onclick=backToMenu;
+/* ---------- таймер занять (рахує, лише поки екран показано) ---------- */
+const GOAL_SEC=3*3600;
+function tday(){const t=today();if(!S.time||S.time.date!==t)S.time={date:t,sec:0};return S.time}
+const fmtT=s=>Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function renderTimer(){if(!S)return;const s=tday().sec,f=Math.min(1,s/GOAL_SEC);
+  $('timerT').textContent=s<GOAL_SEC?fmtT(GOAL_SEC-s):'+'+fmtT(s-GOAL_SEC);$('timerRing').style.strokeDashoffset=(94.25*f).toFixed(2);
+  $('timer').classList.toggle('goal',s>=GOAL_SEC);$('timer').classList.toggle('paused',!timerOn())}
+const timerOn=()=>document.visibilityState==='visible'&&(!sb||!!user);
+let tLast=Date.now(),tSaved=0;
+setInterval(()=>{const now=Date.now(),dt=Math.min(3000,now-tLast);tLast=now;if(!S)return;
+  if(timerOn()){const d=tday();d.acc=(d.acc||0)+dt;if(d.acc>=1000){d.sec+=Math.floor(d.acc/1000);d.acc%=1000}
+    if(now-tSaved>30000){tSaved=now;save()}}
+  renderTimer()},1000);
+document.addEventListener('visibilitychange',()=>{tLast=Date.now();if(!S)return;if(document.visibilityState==='hidden')save();renderTimer()});
+$('timer').onclick=()=>{const s=tday().sec,left=GOAL_SEC-s,hm=x=>`${Math.floor(x/3600)} год ${Math.floor(x/60)%60} хв`;
+  toast(left>0?`${hm(s)} · лишилось ${hm(left)}`:`${hm(s)} — 3 години виконано 🎉`)};
+renderTimer();
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='vSearch')doSearch();if(v==='vStats')renderStats();if(v==='vAdd')fillCatSelect();if(v==='vHome')render();$('acts').hidden=v!=='vHome'||!S.day.queue.length;window.scrollTo(0,0)}
+  if(v==='vSearch')doSearch();if(v==='vStats')renderStats();if(v==='vAdd')fillCatSelect();if(v==='vLearn'){$('lBuild').hidden=true;$('lEx').hidden=true;$('lMenu').hidden=false;buildMenu()}if(v==='vHome')render();$('acts').hidden=v!=='vHome'||!S.day.queue.length;window.scrollTo(0,0)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
 $('addForm').onsubmit=e=>{e.preventDefault();
   const gr=$('aGr').value.trim(),ua=$('aUa').value.trim(),note=$('aNote').value.trim();
@@ -775,17 +1130,6 @@ if('serviceWorker' in navigator&&ONLINE_HOST){
   navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;checkUpdate(false)}).catch(()=>{});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate(false)});
 }
-/* ---------- iOS standalone: fixed bar floats above the bottom ---------- */
-function fixGap(){
-  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-  let gap=0;
-  if(standalone&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){
-    const portrait=innerHeight>innerWidth,full=portrait?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);
-    gap=Math.max(0,full-innerHeight);if(gap>120)gap=0;
-  }
-  document.documentElement.style.setProperty('--vgap',gap+'px');
-}
-fixGap();addEventListener('resize',fixGap);addEventListener('orientationchange',()=>setTimeout(fixGap,300));
 /* ---------- pull to refresh ---------- */
 {
   const ptr=$('ptr');let y0=null,dy=0,busy=false;const TH=80;
