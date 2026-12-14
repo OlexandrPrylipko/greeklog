@@ -1,5 +1,5 @@
 // GreekLOG service worker — bump VERSION on every release
-const VERSION = '0.1.3';
+const VERSION = '0.1.4';
 const CACHE = 'greeklog-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-64.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 
