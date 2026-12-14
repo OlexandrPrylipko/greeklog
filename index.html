@@ -43,6 +43,15 @@ button:focus-visible,select:focus-visible{outline:2px solid #6aa8ff;outline-offs
 .bar{height:4px;margin:4px var(--gx) 0;border-radius:2px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:2px;transition:width .3s}
 </style>
+<div class="gate" id="gate" hidden>
+  <div class="gbox">
+    <img src="icon-192.png" alt="" width="96" height="96">
+    <h1>GreekLOG</h1>
+    <p>Щоденне повторення грецьких слів і фраз</p>
+    <button class="gbtn" id="gateBtn"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg><span>Увійти через Google</span></button>
+    <p class="gwait" id="gateWait">Перевіряю вхід…</p>
+  </div>
+</div>
 <div class="app">
   <div class="top">
     <button class="ico" id="menu" aria-label="Меню категорій"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -104,6 +113,15 @@ button:focus-visible,select:focus-visible{outline:2px solid #6aa8ff;outline-offs
 .acts{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:28px;padding:10px 0 10px;background:linear-gradient(transparent,var(--bg) 30%)}
 .acts[hidden]{display:none}
 .view[hidden]{display:none}
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:24px}
+.gate[hidden]{display:none}
+.gbox{text-align:center;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.gbox img{border-radius:22px;margin-bottom:10px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.gbox h1{font-size:28px;font-weight:600;margin:0}
+.gbox p{color:var(--mute);margin:0 0 18px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:26px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:16px}
+.gbtn[hidden],.gwait[hidden]{display:none}
+body.locked{overflow:hidden}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
 .scrim[hidden]{display:none}
 .drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,340px);background:var(--bg);border-right:1px solid var(--line);z-index:21;transform:translateX(-100%);transition:transform .25s;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 10px 24px}
@@ -337,76 +355,9 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.1.0';
+const VERSION='0.1.1';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
-const DEMO=`είμαι|Я є
-είσαι|Ти є
-είναι|Він / вона / воно є
-είμαστε|Ми є
-είστε|Ви є
-είναι|Вони є
-Εγώ|Я
-μου|Мій / моя / моє / мої|Чий?
-με|Мене|Кого?
-Εσύ|Ти
-Αυτός|Він / цей|однина
-του|Його|Чий?
-Αυτή|Вона / ця|однина
-της|Її|Чий?
-Αυτό|Воно / це|однина
-Εμείς|Ми
-Εσείς|Ви|множина / ввічливо
-Αυτοί|Вони / ці|множина, чол.
-Αυτές|Вони / ці|множина, жін.
-Αυτά|Вони / ці|множина, сер.
-η Δευτέρα|Понеділок
-η Τρίτη|Вівторок
-η Τετάρτη|Середа
-η Πέμπτη|Четвер
-η Παρασκευή|П’ятниця
-το Σάββατο|Субота
-η Κυριακή|Неділя
-το Σαββατοκύριακο|Вихідні|однина
-χαρούμενος|Радісний
-έτοιμος|Готовий
-ανέβηκα|Я піднявся|Минулий час
-ανεβαίνω|Я піднімаюся|Теперішній час
-θα ανέβω|Я піднімуся|Майбутній час
-κατέβηκα|Я спустився|Минулий час
-κατεβαίνω|Я спускаюся|Теперішній час
-θα κατέβω|Я спущуся|Майбутній час
-ζω|Я живу|Теперішній час
-περιμένω|Я чекаю|Теперішній час
-το αυτοκίνητο|Автомобіль
-δουλεύω|Я працюю|Теперішній час
-η δουλειά|Робота
-Μου αρέσει|Мені подобається
-Σου αρέσει;|Тобі подобається?
-ίσως|Можливо / ймовірно
-το θαύμα|Чудо
-η Ευρώπη|Європа
-η σαλάτα|Салат
-ο λογαριασμός|Рахунок
-τρέχω|Я біжу / бігаю|Теперішній час
-μπορώ|Я можу|Теперішній час
-Ευχαριστώ πολύ|Дуже дякую
-πρέπει|Треба
-ακούω|Я чую / слухаю|Теперішній час
-έγραψα|Я написав|Минулий час
-γράφω|Я пишу|Теперішній час
-θα γράψω|Я напишу|Майбутній час
-διαβάζω|Я читаю|Теперішній час
-παραγγέλνω|Я замовляю|Теперішній час
-μόνιμος|Постійний
-μίλησα|Я поговорив|Минулий час
-μιλάω|Я говорю|Теперішній час
-θα μιλήσω|Я поговорю|Майбутній час
-αγοράζω|Я купую|Теперішній час
-πληρώνω|Я плачу|Теперішній час
-η κουζίνα|Кухня
-ανοίγω|Я відкриваю|Теперішній час
-κλείνω|Я закриваю|Теперішній час`;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -421,10 +372,10 @@ const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4
 
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-  if(!S||!S.words){S={words:[],cards:{},day:null,size:50,source:'demo'};
-    S.words=DEMO.split('\n').map(l=>{const [g,u,n]=l.split('|');const t=/час$/.test(n||'')?n:'';return mkWord(g,u,t?'':n,t)})}
+  if(!S||!S.words){S=freshState()}
   migrate();
 }
+function freshState(){return {words:[],cards:{},day:null,source:'new',cats:[{id:'words',emoji:'',name:'🇬🇷 Слова'},{id:'phrases',emoji:'',name:'📎 Фрази'}],days:{}}}
 function migrate(){
   if(!S.cards)S.cards={};
   if(!S.cats){S.cats=[{id:'words',emoji:'🇬🇷',name:'Слова'},{id:'phrases',emoji:'📎',name:'Фрази'}];S.words.forEach(w=>{if(!w.cat)w.cat='words'})}
@@ -455,7 +406,7 @@ async function pull(){
   if(error){syncErr=true;renderAccount();return}
   if(!data){await push();return}
   const cloudT=new Date(data.updated_at).getTime(),localT=S.updatedAt||0;
-  if(S.source==='demo'||cloudT>localT){S=data.data;S.updatedAt=cloudT;migrate();save(true);render();if(!$('vStats').hidden)renderStats()}
+  if(S.source==='demo'||S.source==='new'||cloudT>localT){S=data.data;S.updatedAt=cloudT;migrate();save(true);render();if(!$('vStats').hidden)renderStats()}
   else if(cloudT<localT){await push();return}
   syncErr=false;lastSync=Date.now();renderAccount();
 }
@@ -463,7 +414,13 @@ async function signIn(){
   if(!sb){toast('Вхід працює у версії на GitHub Pages');return}
   await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 }
-async function signOut(){if(!sb)return;clearTimeout(pushT);await sb.auth.signOut();user=null;renderAccount();toast('Ви вийшли з акаунта')}
+async function signOut(){if(!sb)return;clearTimeout(pushT);await push();await sb.auth.signOut();user=null;
+  try{localStorage.removeItem(KEY)}catch(e){}S=freshState();migrate();$('dlg').close();render();gate()}
+function gate(state){ // state: 'loading' | undefined
+  if(!sb){$('gate').hidden=true;return}
+  const show=!user;$('gate').hidden=!show;document.body.classList.toggle('locked',show);
+  $('gateBtn').hidden=state==='loading';$('gateWait').hidden=state!=='loading';
+}
 function renderAccount(){
   const r=$('acctRow');if(!r)return;
   if(user){
@@ -523,7 +480,8 @@ function render(){
   if(k&&!wb[k.split(':')[0]]){D.queue.shift();save();return render()}
   const acts=$('acts');
   if(!k){
-    $('stage').innerHTML=!deckWords().length?`<div class="empty"><h2>Тут поки порожньо</h2><p>У цій колоді ще немає карток. Додай їх у вкладці «Додати».</p></div>`:`<div class="empty"><h2>Готово на сьогодні</h2><p>${D.done.length} ${plural(D.done.length,'слово','слова','слів')} повторено. Завтра буде новий набір.</p>${S.source==='demo'?'<p style="margin-top:18px">Це пробні слова. Свій словник підтягни в ⚙ → «Синхронізувати слова».</p>':''}</div>`;
+    $('stage').innerHTML=!S.words.length?`<div class="empty"><h2>Карток ще немає</h2><p>Підтягни свій словник: ⚙ → «Синхронізувати слова» і «Синхронізувати фрази».</p><button class="pill" id="goSync">Відкрити налаштування</button></div>`:!deckWords().length?`<div class="empty"><h2>Тут поки порожньо</h2><p>У цій колоді ще немає карток. Додай їх у вкладці «Додати».</p></div>`:`<div class="empty"><h2>Готово на сьогодні</h2><p>${D.done.length} ${plural(D.done.length,'слово','слова','слів')} повторено. Завтра буде новий набір.</p></div>`;
+    if($('goSync'))$('goSync').onclick=()=>$('gear').click();
     acts.hidden=true;return;
   }
   acts.hidden=false;
@@ -590,12 +548,14 @@ function phrasesFromRows(rows){
 }
 function ensureDeck(id,name){if(!catOf(id))S.cats.push({id,emoji:'',name});}
 function mergeWords(list,deck){
+  if(S.source==='new')S.source='sheet';
   if(S.source==='demo'){const demoIds=new Set(S.words.filter(w=>!w.custom).map(w=>w.id));S.words=S.words.filter(w=>w.custom);for(const k of Object.keys(S.cards))if(demoIds.has(k.split(':')[0]))delete S.cards[k];S.days={};S.day=null;S.source='sheet'}
   const have=new Map(S.words.map(w=>[w.id,w]));let added=0;
   for(const w of list){const ex=have.get(w.id);if(ex){if(!ex.custom){ex.cat=deck;ex.note=w.note;ex.tense=w.tense}continue}w.cat=deck;S.words.push(w);have.set(w.id,w);added++}
   return added;
 }
 async function runSync(kind){
+  if(sb&&!user){toast('Спочатку увійди через Google');return}
   const btn=$(kind==='w'?'syncWords':'syncPhrases');if(btn.classList.contains('busy'))return;
   btn.classList.add('busy');
   try{
@@ -740,10 +700,12 @@ document.addEventListener('keydown',e=>{
 });
 $('ver').textContent=VERSION;
 $('acctBtn').onclick=()=>user?signOut():signIn();
+$('gateBtn').onclick=signIn;
 load();render();renderAccount();
+gate('loading');
 if(sb){
-  sb.auth.getSession().then(({data})=>{user=data.session?data.session.user:null;renderAccount();if(user)pull()});
-  sb.auth.onAuthStateChange((ev,session)=>{const was=user&&user.id;user=session?session.user:null;renderAccount();if(user&&user.id!==was)pull()});
+  sb.auth.getSession().then(({data})=>{user=data.session?data.session.user:null;renderAccount();gate();if(user)pull()}).catch(()=>gate());
+  sb.auth.onAuthStateChange((ev,session)=>{const was=user&&user.id;user=session?session.user:null;renderAccount();gate();if(user&&user.id!==was)pull()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user)pull()});
 }
 if('serviceWorker' in navigator&&ONLINE_HOST){navigator.serviceWorker.register('sw.js').catch(()=>{})}
