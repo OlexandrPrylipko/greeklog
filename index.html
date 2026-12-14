@@ -369,7 +369,7 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.1.7';
+const VERSION='0.1.8';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
 
@@ -507,12 +507,12 @@ function render(){
   let badge;
   if(!c.seen)badge=IC.star+'Нове';
   else{const over=daysBetween(c.due,t);badge=IC.clock+(c.l===0&&over<=0?'Не пам’ятаю':over>0?`Термін ${over} ${plural(over,'день','дні','днів')} тому`:'Сьогодні')}
-  const label=[w.tense,w.note].filter(Boolean).join(' · ');
+  const label=w.tense||'';
   const SAY=`<button class="say" aria-label="Озвучити">${IC.spk}</button>`;
   $('stage').innerHTML=`
     <div class="card" id="card" role="button" tabindex="0" aria-label="Показати переклад">
       <div class="side"><span class="badge">${badge}</span>${dir==='g'?SAY:''}<div class="txt" lang="${dir==='g'?'el':'uk'}">${esc(front)}</div>${label?`<div class="hint2">${esc(label)}</div>`:''}</div>
-      ${D.shown?`<div class="side back">${dir==='u'?SAY:''}<div class="txt" lang="${dir==='g'?'uk':'el'}">${esc(back)}</div></div>
+      ${D.shown?`<div class="side back">${dir==='u'?SAY:''}<div class="txt" lang="${dir==='g'?'uk':'el'}">${esc(back)}</div>${w.note?`<div class="hint2">${esc(w.note)}</div>`:''}</div>
       <div class="foot">${IC.check}${c.n||0} ${plural(c.n||0,'повторення','повторення','повторень')} · рівень ${c.l} з 5</div>`:''}
     </div>
     ${D.shown?'':`<div class="tap">${IC.tap}Торкнись або натисни пробіл</div>`}`;
