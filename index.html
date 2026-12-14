@@ -20,7 +20,8 @@
 :root{--gx:16px;--gy:14px;color-scheme:light dark;--bg:light-dark(#f4f4f6,#232325);--card:light-dark(#ffffff,#2e2f32);--line:light-dark(#dcdce1,#3a3b3f);--ink:light-dark(#1b1c1f,#f2f2f4);--mute:light-dark(#7a7b82,#8e8f96);--btn:light-dark(#e6e6ea,#1b1b1d);--bad:#c95a4a;--ok:#4caf7d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html{min-height:calc(100% + env(safe-area-inset-top))}
+body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 button:focus-visible,select:focus-visible{outline:2px solid #6aa8ff;outline-offset:2px}
@@ -257,7 +258,7 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
 .danger{color:var(--bad);border:1px solid var(--bad);border-radius:22px;padding:0 18px;min-height:44px}
 .sh{display:flex;align-items:center;gap:8px;margin:-22px -22px 12px;padding:16px 22px 12px;position:sticky;top:0;background:var(--card);z-index:2;border-bottom:1px solid transparent}
 dialog.scrolled .sh{border-bottom-color:var(--line)}
-.sh h2{flex:1;margin:0!important}
+.sh h2{flex:1;margin:0!important;outline:none}
 .x-btn,.back-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
 .back-btn{border:0;margin-left:-10px}
 .back-btn[hidden]{display:none}
@@ -269,7 +270,14 @@ dialog.scrolled .sh{border-bottom-color:var(--line)}
 .mrow:active{background:var(--bg)}
 .mt{display:flex;flex-direction:column;align-items:flex-start}
 .mt small{color:var(--mute);font-size:13px}
-.pill.acct{min-height:36px;padding:0 14px;font-size:14px;flex:none;margin-left:10px}
+.acct-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.av{width:48px;height:48px;border-radius:50%;flex:none;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:20px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.acct-txt{display:flex;flex-direction:column;min-width:0;gap:1px}
+.acct-txt b{font-size:17px;font-weight:600}
+.acct-txt span{font-size:14px;overflow-wrap:anywhere;line-height:1.35}
+.acct-txt small{color:var(--mute);font-size:13px;margin-top:2px}
+.acct-out{color:var(--bad);justify-content:center;font-weight:500}
 .mt span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mrow.busy svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -299,7 +307,7 @@ ul.list li span{color:var(--mute);text-align:end}
 </aside>
 <dialog id="dlgList">
   <div class="dlg">
-    <div class="sh"><h2 id="lTitle"></h2><button class="x-btn" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sh"><h2 id="lTitle" tabindex="-1" autofocus></h2><button class="x-btn" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <p class="muted" id="lInfo"></p>
     <ul class="list" id="lList"></ul>
   </div>
@@ -322,10 +330,14 @@ ul.list li span{color:var(--mute);text-align:end}
 </dialog>
 <dialog id="dlg">
   <div class="dlg">
-    <div class="sh"><button class="back-btn" id="sBack" aria-label="Назад" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="sTitle">Налаштування</h2><button class="x-btn" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sh"><button class="back-btn" id="sBack" aria-label="Назад" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="sTitle" tabindex="-1" autofocus>Налаштування</h2><button class="x-btn" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="sList">
     <div class="menu" style="margin-bottom:12px">
-      <div class="mrow" id="acctRow"><span class="mt"><span id="acctName">Увійти через Google</span><small id="acctInfo"></small></span><button class="pill acct" id="acctBtn">Увійти</button></div>
+      <div class="acct-card" id="acctRow">
+        <div class="av" id="acctAv"></div>
+        <div class="acct-txt"><b id="acctName"></b><span id="acctMail"></span><small id="acctInfo"></small></div>
+      </div>
+      <button class="mrow acct-out" id="acctBtn">Вийти з акаунта</button>
     </div>
     <div class="menu">
       <button class="mrow" id="syncWords"><span class="mt"><span>Синхронізувати слова</span><small id="swInfo"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></button>
@@ -355,7 +367,7 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.1.1';
+const VERSION='0.1.3';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
 
@@ -422,17 +434,19 @@ function gate(state){ // state: 'loading' | undefined
   $('gateBtn').hidden=state==='loading';$('gateWait').hidden=state!=='loading';
 }
 function renderAccount(){
-  const r=$('acctRow');if(!r)return;
-  if(user){
-    const t=lastSync?new Date(lastSync).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}):'';
-    $('acctName').textContent=user.email||'Google';
-    $('acctInfo').textContent=syncErr?'Помилка синхронізації — спробую ще раз':(t?'Синхронізовано о '+t:'Синхронізація…');
-    $('acctBtn').textContent='Вийти';
-  }else{
-    $('acctName').textContent='Увійти через Google';
-    $('acctInfo').textContent='Щоб прогрес був однаковий на телефоні й ПК';
-    $('acctBtn').textContent='Увійти';
-  }
+  if(!$('acctRow'))return;
+  const md=(user&&user.user_metadata)||{};
+  const name=md.full_name||md.name||'';
+  $('acctName').textContent=user?(name||'Акаунт Google'):'Не виконано вхід';
+  $('acctMail').textContent=user?(user.email||''):'';
+  const t=lastSync?new Date(lastSync).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}):'';
+  $('acctInfo').textContent=!user?'':syncErr?'Помилка синхронізації — спробую ще раз':(t?'Синхронізовано о '+t:'Синхронізація…');
+  const av=$('acctAv');av.textContent='';
+  const pic=md.avatar_url||md.picture;
+  if(user&&pic){const img=document.createElement('img');img.alt='';img.referrerPolicy='no-referrer';img.src=pic;img.onerror=()=>{av.textContent=(name||user.email||'?').trim()[0].toUpperCase()};av.appendChild(img)}
+  else av.textContent=user?(name||user.email||'?').trim()[0].toUpperCase():'?';
+  $('acctBtn').textContent=user?'Вийти з акаунта':'Увійти через Google';
+  $('acctBtn').classList.toggle('acct-out',!!user);
 }
 const card=k=>S.cards[k]||(S.cards[k]={l:0,due:'',seen:false,n:0});
 const wById=()=>Object.fromEntries(S.words.map(w=>[w.id,w]));
