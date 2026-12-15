@@ -109,7 +109,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:40px!important;back
       <span class="chip" title="Зроблено сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b id="cDone">0</b><i class="of">/ <span id="cTotal">0</span></i></span>
       <span class="chip x" title="Не пам'ятаю сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><b id="cWrong">0</b></span>
     </div>
-    <div class="topr"><button class="timer" id="timer" title="Час занять сьогодні"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="tr0"/><circle cx="18" cy="18" r="15" class="tr1" id="timerRing"/></svg><span id="timerT">3:00:00</span></button>
+    <div class="topr"><button class="timer" id="timer" title="Час занять сьогодні"><svg class="sw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/><path d="M12 2v3"/><path d="m19 6 1.5-1.5"/></svg><i id="timerRing" hidden></i><span id="timerT">3:00:00</span></button>
     <button class="ico" id="gear" aria-label="Налаштування"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   </div>
   <div class="bar"><i id="bar"></i></div>
@@ -299,7 +299,7 @@ body.locked{overflow:hidden}
 .bbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
 .chip2{font:inherit;font-size:18px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 0 var(--line)}
 .chip2:active{transform:translateY(1px)}
-.chip2.used{display:none}
+.chip2.used{visibility:hidden;pointer-events:none}
 .bbank.done{display:none}
 .bans.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
@@ -478,6 +478,16 @@ ul.list li span{color:var(--mute);text-align:end}
     <ul class="list" id="lList"></ul>
   </div>
 </dialog>
+<dialog id="dlgTimer">
+  <div class="dlg confirm tdlg">
+    <h2 tabindex="-1" autofocus>Час занять сьогодні</h2>
+    <div class="tbig" id="tdSpent"></div>
+    <div class="tbar"><i id="tdBar"></i></div>
+    <p id="tdLeft"></p>
+    <p class="muted tnote">Таймер іде, лише коли вікно GreekLOG активне, і стає на паузу після 5 хв без дій.</p>
+    <div class="row"><button class="btn-bad" id="tdReset">Обнулити</button><button class="pill" data-close>Закрити</button></div>
+  </div>
+</dialog>
 <dialog id="dlgDel">
   <div class="dlg confirm">
     <h2 id="delTitle" tabindex="-1" autofocus></h2>
@@ -533,7 +543,7 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.2.0';
+const VERSION='0.2.1';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
 
@@ -1010,7 +1020,7 @@ function nextBuild(){
   B.checked=false;B.tries=0;dealBank(null);
   $('bDone').hidden=true;$('bPrompt').hidden=false;document.querySelector('.bbox').hidden=false;
   $('bCount').textContent=`${B.i+1} / ${B.list.length}`;
-  if(B.mode==='dict'){$('bPrompt').innerHTML=`<div class="donebox qbox"><button class="bigsay" id="bSay">${IC.spk}<span>Прослухати ще раз</span></button></div>`;$('bSay').onclick=()=>speak(gr,$('bSay'));speak(gr)}
+  if(B.mode==='dict'){$('bPrompt').innerHTML=`<div class="donebox qbox"><button class="bigsay" id="bSay">${IC.spk}<span>Прослухати</span></button></div>`;$('bSay').onclick=()=>{speak(gr,$('bSay'));$('bSay').querySelector('span').textContent='Прослухати ще раз'};if(B.i>0)$('bSay').click()}
   else $('bPrompt').innerHTML=`<div class="donebox qbox"><div class="xphrase">${esc(ua)}</div></div>`;
   $('bRes').hidden=true;$('bAns').className='bans';
   $('bCheck').textContent='Перевірити';$('bCheck').onclick=checkBuild;
@@ -1081,7 +1091,7 @@ function makeItem(m,w){
   const words=wordPool();
   if(m==='listen'||m==='choose'){
     return {opts:shuffle([w.ua,...distinctOpts(w.ua,words.map(x=>x.ua),3)]),ans:w.ua,say:w.gr,auto:m==='listen',
-      q:m==='listen'?`<button class="bigsay" id="xSay">${IC.spk}<span>Прослухати ще раз</span></button>`:`<div class="xword" lang="el">${esc(w.gr)}</div>${w.tense?`<div class="xsub">${esc(w.tense)}</div>`:''}`,
+      q:m==='listen'?`<button class="bigsay" id="xSay">${IC.spk}<span>Прослухати</span></button>`:`<div class="xword" lang="el">${esc(w.gr)}</div>${w.tense?`<div class="xsub">${esc(w.tense)}</div>`:''}`,
       fb:`<span lang="el">${esc(w.gr)}</span> — ${esc(w.ua)}`,optLang:'uk'};
   }
   if(m==='gender')return {opts:shuffle(['ο','η','το']),ans:w.art,say:w.art+' '+w.noun,q:`<div class="xword" lang="el">${esc(w.noun)}</div><div class="xsub">${esc(w.ua)}</div>`,fb:`<span lang="el">${esc(w.art+' '+w.noun)}</span> — ${esc(w.ua)}`,optLang:'el',row:true};
@@ -1127,8 +1137,7 @@ function showEx(){
   $('xOpts').className='xopts'+(it.row?' x3':'');
   $('xOpts').innerHTML=it.opts.map((o,i)=>`<button class="xopt" data-o="${i}" lang="${it.optLang}">${esc(o)}</button>`).join('');
   $('xRes').hidden=true;$('xNext').hidden=true;
-  const s=$('xSay');if(s)s.onclick=()=>speak(it.say,s);
-  if(it.auto)speak(it.say);
+  const s=$('xSay');if(s){s.onclick=()=>{speak(it.say,s);s.querySelector('span').textContent='Прослухати ще раз'};if(it.auto&&X.i>0)s.click()} // перше питання — лише по кнопці, далі — автоматично
 }
 $('xOpts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||X.answered)return;X.answered=true;
   const it=X.item,ok=norm(it.opts[+b.dataset.o])===norm(it.ans);if(ok)X.right++;
@@ -1149,8 +1158,9 @@ $('xBack').onclick=backToMenu;
 const GOAL_SEC=3*3600;
 // кожен пристрій рахує свій час, загальний = сума; при синхронізації беремо максимум по кожному пристрою
 const DEV=(()=>{try{let d=localStorage.getItem('greeklog.dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('greeklog.dev',d)}return d}catch(e){return 'dev'}})();
-function normTime(x){if(!x||!x.date)return null;if(!x.dev)return {date:x.date,dev:{old:x.sec||0}};return {date:x.date,dev:{...x.dev}}}
+function normTime(x){if(!x||!x.date)return null;if(!x.dev)return {date:x.date,dev:{old:x.sec||0},rst:x.rst||0};return {date:x.date,dev:{...x.dev},rst:x.rst||0}}
 function mergeTime(a,b){a=normTime(a);b=normTime(b);if(!a)return b;if(!b)return a;if(a.date!==b.date){const [n,o]=a.date>b.date?[a,b]:[b,a];archiveDay(o);return n}
+  if((a.rst||0)!==(b.rst||0))return (a.rst||0)>(b.rst||0)?a:b; // новіше обнулення перемагає
   for(const k in b.dev)a.dev[k]=Math.max(a.dev[k]||0,b.dev[k]||0);return a}
 function hist(){return S.timeHist=S.timeHist||{}}
 function archiveDay(x){x=normTime(x);if(!x)return;const H=hist(),d=H[x.date]||(H[x.date]={});for(const k in x.dev)d[k]=Math.max(d[k]||0,x.dev[k]||0)}
@@ -1160,9 +1170,13 @@ const daySecReal=dt=>dt===today()?tTotal():Object.values(hist()[dt]||{}).reduce(
 const tTotal=()=>Object.values(tday().dev).reduce((a,b)=>a+(b||0),0);
 const fmtT=s=>Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function renderTimer(){if(!S)return;const s=tTotal(),f=Math.min(1,s/GOAL_SEC);
-  $('timerT').textContent=s<GOAL_SEC?fmtT(GOAL_SEC-s):'+'+fmtT(s-GOAL_SEC);$('timerRing').style.strokeDashoffset=(94.25*f).toFixed(2);
+  $('timerT').textContent=s<GOAL_SEC?fmtT(GOAL_SEC-s):'+'+fmtT(s-GOAL_SEC);
   $('timer').classList.toggle('goal',s>=GOAL_SEC);$('timer').classList.toggle('paused',!timerOn())}
-const timerOn=()=>document.visibilityState==='visible'&&(!sb||!!user);
+// таймер іде, лише коли вікно GreekLOG активне (у фокусі) і ти щось робив за останні 5 хв
+const IDLE_MS=5*60*1000;let lastAct=Date.now();
+['pointerdown','pointermove','keydown','touchstart','wheel','scroll'].forEach(ev=>window.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+window.addEventListener('focus',()=>{lastAct=Date.now();tLast=Date.now();renderTimer()});window.addEventListener('blur',()=>renderTimer());
+const timerOn=()=>document.visibilityState==='visible'&&document.hasFocus()&&Date.now()-lastAct<IDLE_MS&&(!sb||!!user);
 let tLast=Date.now(),tSaved=0,tAcc=0,tPulled=0;
 async function pullTime(){ // легка синхронізація лише таймера, щохвилини
   if(!sb||!user)return;try{const {data}=await sb.from('greeklog_state').select('time:data->time,timeHist:data->timeHist').eq('user_id',user.id).maybeSingle();
@@ -1174,8 +1188,14 @@ setInterval(()=>{const now=Date.now(),dt=Math.min(3000,now-tLast);tLast=now;if(!
     if(now-tSaved>30000){tSaved=now;save()}}
   renderTimer()},1000);
 document.addEventListener('visibilitychange',()=>{tLast=Date.now();if(!S)return;if(document.visibilityState==='hidden')save();else{tPulled=0}renderTimer()});
-$('timer').onclick=()=>{const s=tTotal(),left=GOAL_SEC-s,hm=x=>`${Math.floor(x/3600)} год ${Math.floor(x/60)%60} хв`;
-  toast(left>0?`${hm(s)} · лишилось ${hm(left)}`:`${hm(s)} — 3 години виконано 🎉`)};
+function renderTimerDlg(){const s=tTotal(),left=GOAL_SEC-s,f=x=>`${Math.floor(x/3600)} год ${Math.floor(x/60)%60} хв`;
+  $('tdSpent').textContent=f(s);$('tdBar').style.width=Math.min(100,s/GOAL_SEC*100)+'%';
+  $('tdLeft').textContent=left>0?`До денної мети 3 год лишилось ${f(left)}`:'Денну мету 3 години виконано 🎉'}
+$('timer').onclick=()=>{renderTimerDlg();$('tdReset').textContent='Обнулити';$('tdReset').dataset.sure='';$('dlgTimer').showModal()};
+$('tdReset').onclick=()=>{const b=$('tdReset');
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Точно обнулити?';return}
+  const d=tday();d.dev={};d.rst=Date.now();tAcc=0;save();renderTimer();renderTimerDlg();
+  if(!$('vStats').hidden)renderStats();$('dlgTimer').close();toast('Сьогоднішній час обнулено')};
 renderTimer();
 function syncPick(){const s=$('aCat'),o=s.options[s.selectedIndex];$('aCatBtn').textContent=o?o.textContent:''}
 $('aCatBtn').onclick=e=>{e.stopPropagation();const s=$('aCat'),L=$('aCatList');
@@ -1341,10 +1361,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .tpill svg{width:15px;height:15px;color:var(--mute)}
 .back{border-top:2px dashed light-dark(#dbe5f0,#34465c);margin:0 18px;padding:28px 16px 48px}
 .foot{color:var(--mute)}
-#no,#yes{color:#fff;box-shadow:0 8px 20px var(--sh)}
-#no{background:var(--bad);box-shadow:0 8px 20px color-mix(in srgb,var(--bad) 35%,transparent)}
-#yes{background:var(--ok);box-shadow:0 8px 20px color-mix(in srgb,var(--ok) 35%,transparent)}
-@media (hover:hover){#no:hover{background:color-mix(in srgb,var(--bad) 88%,#000)}#yes:hover{background:color-mix(in srgb,var(--ok) 88%,#000)}}
+#no{background:light-dark(#f2dcd9,#3b2b2b);color:light-dark(#c4544c,#e0928b);box-shadow:0 4px 12px var(--sh)}
+#yes{background:light-dark(#d8ede1,#25352c);color:light-dark(#2f8a58,#86c4a0);box-shadow:0 4px 12px var(--sh)}
+@media (hover:hover){#no:hover{background:light-dark(#ecd0cc,#463232)}#yes:hover{background:light-dark(#cbe6d6,#2c4034)}}
 .round[disabled]{opacity:.4;box-shadow:none}
 
 .ttile b{font-size:clamp(19px,5.2vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1358,8 +1377,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .dhead img{width:52px;height:52px;border-radius:13px}
 .dht b{font-size:22px}
 .dht small{font-size:13px}
+/* однаковий відступ над і під заголовком (16px) */
+.vt{margin-bottom:4px!important}
+.lhead{margin-bottom:12px!important}
+.stage{padding-top:16px!important}
 /* ===== крок 3: Навчання ===== */
-#lPlan{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:-2px 0 4px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:13px}
+#lPlan{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:13px}
 #lModes{background:transparent;border:0;box-shadow:none;padding:0;gap:10px}
 #lModes .mrow{background:var(--card);border-color:var(--line);border-radius:16px;min-height:76px;box-shadow:0 2px 10px var(--sh);transition:transform .12s,box-shadow .12s}
 @media (hover:hover){#lModes .mrow:hover{transform:translateY(-1px);box-shadow:0 6px 18px var(--sh)}}
@@ -1428,6 +1451,19 @@ dialog .menu{border-radius:16px;box-shadow:none}
 .catform input:focus{border-color:var(--accent2);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 .confirm .pill{background:var(--btn)}
 .confirm .primary{margin-top:0}
+
+/* таймер-секундомір + діалог */
+.timer svg.sw{width:18px;height:18px;transform:none;color:var(--mute);flex:none}
+.timer.goal svg.sw{color:var(--ok)}
+.timer:not(.paused) svg.sw{color:var(--accent2)}
+.timer.goal:not(.paused) svg.sw{color:var(--ok)}
+.tdlg h2{margin-bottom:6px}
+.tbig{font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-.01em;margin:4px 0 10px}
+.tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.tbar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.tdlg p{margin:0 0 8px}
+.tnote{font-size:13px}
+.tdlg .row{margin-top:14px}
 </style>
 </body>
 </html>
