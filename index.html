@@ -543,7 +543,7 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.2.1';
+const VERSION='0.2.2';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
 
@@ -888,7 +888,8 @@ function renderTimeStats(){
   let d=t;if(daySec(d)<MIN)d=addDays(d,-1);
   let streak=0,sum=0;while(daySec(d)>=MIN){streak++;sum+=daySec(d);d=addDays(d,-1)}
   const days=[...Array(7)].map((_,i)=>addDays(t,i-6)),secs=days.map(daySec),wsum=secs.reduce((a,b)=>a+b,0),wact=secs.filter(s=>s>=MIN).length;
-  $('stTime').innerHTML=`<div class="tile ttile" disabled><b>🔥 ${streak} ${plural(streak,'день','дні','днів')}</b><small><span>Підряд</span>${streak?'<span class="avg"><i>&nbsp;•&nbsp;</i>в середньому '+hm(sum/streak)+'</span>':''}</small></div><div class="tile ttile" disabled><b>📊 ${hm(wsum)}</b><small><span>За 7 днів</span>${wact?'<span class="avg"><i>&nbsp;•&nbsp;</i>в середньому '+hm(wsum/wact)+'</span>':''}</small></div>`;
+  const hmFull=s=>{const m=Math.round(s/60),H=Math.floor(m/60),M=m%60;return [H?`${H} ${plural(H,'година','години','годин')}`:'',M||!H?`${M} ${plural(M,'хвилина','хвилини','хвилин')}`:''].filter(Boolean).join(' ')};
+  $('stTime').innerHTML=`<div class="tile ttile" disabled><small class="tl">Днів підряд</small><b>🔥 ${streak}</b><small class="ta">${streak?'Середній час <span class="nb">'+hmFull(sum/streak)+'</span>':'Почни сьогодні'}</small></div><div class="tile ttile" disabled><small class="tl">За останні 7 днів</small><b>📊 ${hm(wsum)}</b><small class="ta">${wact?'Середній час <span class="nb">'+hmFull(wsum/wact)+'</span>':'Ще немає занять'}</small></div>`;
   const mx=Math.max(GOAL_SEC,...secs),WD=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
   $('stWeek').innerHTML=`<div class="wgoal" style="bottom:calc(26px + ${GOAL_SEC/mx*100}% * (100% - 48px) / 100%)"><span>3 год</span></div>`+days.map((dt,i)=>{const s=secs[i],h=s/mx*100,dd=new Date(dt+'T12:00');
     return `<div class="wcol${dt===t?' today':''}${s>=GOAL_SEC?' goal':''}"><small>${s>=MIN?(s/3600).toFixed(1).replace('.0','')+' год':''}</small><div class="wbar"><i style="height:${h}%"></i></div><span>${WD[dd.getDay()]}</span></div>`}).join('');
@@ -1381,6 +1382,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .vt{margin-bottom:4px!important}
 .lhead{margin-bottom:12px!important}
 .stage{padding-top:16px!important}
+.ttile{text-align:center;display:flex!important;flex-direction:column;align-items:center;gap:4px}
+.ttile b{margin:2px 0}
+.ttile .nb{white-space:nowrap;display:inline!important;font-size:inherit;color:inherit}
+.ttile small.tl,.ttile small.ta{display:block;color:var(--mute);font-size:13px;margin:0;white-space:normal;line-height:1.3}
 /* ===== крок 3: Навчання ===== */
 #lPlan{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:13px}
 #lModes{background:transparent;border:0;box-shadow:none;padding:0;gap:10px}
