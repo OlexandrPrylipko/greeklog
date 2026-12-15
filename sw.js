@@ -1,5 +1,5 @@
 // GreekLOG service worker — bump VERSION on every release
-const VERSION = '0.2.2';
+const VERSION = '0.2.3';
 const CACHE = 'greeklog-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-64.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
