@@ -36,9 +36,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:40px!important;back
 .picklist button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;padding:0 14px;border-radius:10px;font:inherit;font-size:17px;color:var(--ink);text-align:start}
 .picklist button:hover{background:var(--bg)}
 .picklist button.on::after{content:'✓';color:var(--ok);font-weight:700}
-.dsearch{display:none;margin:0 0 12px}
+.sbox.dsearch{display:none;margin:0 0 12px} /* у мобільній версії пошуку в меню немає */
 @media (min-width:900px){
-  .dsearch{display:flex}
+  .sbox.dsearch{display:flex}
   .tabs button[data-v=vSearch]{display:none}
   #vSearch .sbox{display:none}
 }
@@ -128,6 +128,16 @@ select{appearance:none;-webkit-appearance:none;padding-right:40px!important;back
 .pop button{display:block;width:100%;text-align:start;min-height:44px;padding:0 12px;border-radius:10px;color:var(--bad);font-size:16px}
 .pop button:active{background:var(--bg)}
 .pop button.norm{color:var(--ink)}
+.pop button[hidden],.pop hr[hidden]{display:none}
+.pop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.eflds{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+.eflds .fld span{color:var(--ink);font-weight:500}
+.eflds .fld input{background-color:var(--bg)}
+.enote{font-size:13px;margin:12px 0 0}
+.enote:empty{display:none}
+.erow{margin-top:18px;gap:12px}
+.erow button{flex:1;min-height:50px;border-radius:14px;padding:0 12px;font-size:16px}
+#qList li{cursor:pointer}
 .confirm p{color:var(--mute);margin:0 0 18px}
 .confirm .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .confirm .row button{width:100%;min-height:48px;padding:0 12px;border-radius:24px;font-weight:600}
@@ -168,7 +178,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:40px!important;back
 </style>
   <div id="vHome" class="view">
   <div class="deckbar"><b id="deckName"></b><div class="dmw"><button class="ico" id="deckMenu" aria-label="Меню колоди" hidden><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-    <div class="pop" id="deckPop" hidden><button id="deckRen" class="norm">Перейменувати</button><button id="deckDel">Видалити колоду</button></div></div></div>
+    <div class="pop" id="deckPop" hidden><button id="deckRen" class="norm">Перейменувати колоду</button><button id="deckDel">Видалити колоду</button></div></div></div>
   <div class="stage" id="stage"></div>
 
 <style>
@@ -507,6 +517,18 @@ ul.list li span{color:var(--mute);text-align:end}
     </div>
   </div>
 </dialog>
+<dialog id="dlgEdit">
+  <form class="dlg" id="eForm">
+    <div class="sh"><h2 tabindex="-1" autofocus>Редагувати картку</h2><button type="button" class="x-btn" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="eflds">
+      <label class="fld"><span>🇬🇷 Грецькою</span><input id="eGr" autocomplete="off" required lang="el"></label>
+      <label class="fld"><span>🇺🇦 Українською</span><input id="eUa" autocomplete="off" required></label>
+      <label class="fld"><span>Примітка до українського слова</span><input id="eNote" autocomplete="off" placeholder="напр. Минулий час, однина"></label>
+    </div>
+    <p class="muted enote" id="eInfo"></p>
+    <div class="row erow"><button type="button" class="btn-bad" id="eDel">Видалити</button><button type="submit" class="primary">Зберегти</button></div>
+  </form>
+</dialog>
 <dialog id="dlgDel">
   <div class="dlg confirm">
     <h2 id="delTitle" tabindex="-1" autofocus></h2>
@@ -535,8 +557,7 @@ ul.list li span{color:var(--mute);text-align:end}
       <button class="mrow acct-out" id="acctBtn">Вийти з акаунта</button>
     </div>
     <div class="menu">
-      <button class="mrow" id="syncWords"><span class="mt"><span>Синхронізувати слова</span><small id="swInfo"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></button>
-      <button class="mrow" id="syncPhrases"><span class="mt"><span>Синхронізувати фрази</span><small id="spInfo"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></button>
+      <button class="mrow" id="syncDict"><span class="mt"><span>Синхронізувати словник</span><small id="sdInfo"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></button>
     </div>
     <div class="menu themebox">
       <button class="mrow" id="openTheme"><span>Тема</span><span class="mval"><span id="themeVal"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
@@ -565,7 +586,7 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.2.3';
+const VERSION='0.2.4';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
 
@@ -690,8 +711,9 @@ const IC={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 function render(){
   renderDrawer();
-  {const dk=S.deck==='all'?{emoji:'',name:'Усі картки'}:catOf(S.deck);$('deckName').textContent=(dk.emoji?dk.emoji+' ':'')+dk.name;$('deckMenu').hidden=S.deck==='all';$('deckPop').hidden=true}
+  {const dk=S.deck==='all'?{emoji:'',name:'Усі картки'}:catOf(S.deck);$('deckName').textContent=(dk.emoji?dk.emoji+' ':'')+dk.name;$('deckPop').hidden=true}
   if(!S.day||S.day.date!==today())build();
+  $('deckMenu').hidden=S.deck==='all';
   const D=S.day,wb=wById(),t=today();
   $('cDone').textContent=D.done.length;$('cTotal').textContent=D.total;$('cWrong').textContent=D.wrong||0;
   $('bar').style.width=(D.total?D.done.length/D.total*100:0)+'%';
@@ -699,7 +721,7 @@ function render(){
   if(k&&!wb[k.split(':')[0]]){D.queue.shift();save();return render()}
   const acts=$('acts');
   if(!k){
-    $('stage').innerHTML=!S.words.length?`<div class="empty"><h2>Карток ще немає</h2><p>Підтягни свій словник: ⚙ → «Синхронізувати слова» і «Синхронізувати фрази».</p><button class="pill" id="goSync">Відкрити налаштування</button></div>`:!deckWords().length?`<div class="empty"><h2>Тут поки порожньо</h2><p>У цій колоді ще немає карток. Додай їх у вкладці «Додати».</p></div>`:`<div class="empty"><h2>Готово на сьогодні</h2><p>${D.done.length} ${plural(D.done.length,'слово','слова','слів')} повторено. Завтра буде новий набір.</p></div>`;
+    $('stage').innerHTML=!S.words.length?`<div class="empty"><h2>Карток ще немає</h2><p>Підтягни свій словник: ⚙ → «Синхронізувати словник».</p><button class="pill" id="goSync">Відкрити налаштування</button></div>`:!deckWords().length?`<div class="empty"><h2>Тут поки порожньо</h2><p>У цій колоді ще немає карток. Додай їх у вкладці «Додати».</p></div>`:`<div class="empty"><h2>Готово на сьогодні</h2><p>${D.done.length} ${plural(D.done.length,'слово','слова','слів')} повторено. Завтра буде новий набір.</p></div>`;
     if($('goSync'))$('goSync').onclick=()=>$('gear').click();
     updUndo();acts.hidden=$('undo').disabled;acts.classList.add('only-undo');return;
   }
@@ -715,15 +737,20 @@ function render(){
   // спершу верхня підказка (зазвичай час), потім нижня — через крапку; лише біля українського слова
   const hint=[label,w.note||''].filter(Boolean).join(' · '),fHint=dir==='u'?hint:'',bHint=dir==='g'?hint:'';
   const SAY=`<button class="say" aria-label="Озвучити">${IC.spk}</button>`;
+  const CMENU=`<div class="cmw"><button class="cmenu" id="cardMenu" aria-label="Меню картки"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="pop" id="cardPop" hidden><button id="cardEdit" class="norm">Редагувати картку</button><button id="cardDel">Видалити картку</button></div></div>`;
   $('stage').innerHTML=`
     <div class="card" id="card" role="button" tabindex="0" aria-label="Показати переклад">
-      <div class="side"><span class="badge b-${bk}">${badge}</span>${dir==='g'?SAY:''}<div class="txt" lang="${dir==='g'?'el':'uk'}">${esc(front)}</div>${fHint?`<div class="hint2 tpill">${label?IC.clock:''}<span>${esc(fHint)}</span></div>`:''}</div>
+      <div class="side"><span class="badge b-${bk}">${badge}</span>${CMENU}${dir==='g'?SAY:''}<div class="txt" lang="${dir==='g'?'el':'uk'}">${esc(front)}</div>${fHint?`<div class="hint2 tpill">${label?IC.clock:''}<span>${esc(fHint)}</span></div>`:''}</div>
       ${D.shown?`<div class="side back">${dir==='u'?SAY:''}<div class="txt" lang="${dir==='g'?'uk':'el'}">${esc(back)}</div>${bHint?`<div class="hint2 tpill">${label?IC.clock:''}<span>${esc(bHint)}</span></div>`:''}</div>
       <div class="foot">${IC.check}${c.n||0} ${plural(c.n||0,'повторення','повторення','повторень')} · рівень ${c.l} з 5</div>`:''}
     </div>
     ${D.shown?'':`<div class="tap">${IC.tap}Торкнись або натисни пробіл</div>`}`;
   $('card').onclick=e=>{const s=window.getSelection&&String(window.getSelection());if(s&&s.trim()&&e.target.closest('.txt'))return;D.shown=!D.shown;save();render()};
   const sb=document.querySelector('.say');if(sb)sb.onclick=e=>{e.stopPropagation();speak(w.gr,sb)};
+  $('cardMenu').onclick=e=>{e.stopPropagation();$('cardPop').hidden=!$('cardPop').hidden};
+  $('cardPop').onclick=e=>e.stopPropagation();
+  $('cardEdit').onclick=()=>{$('cardPop').hidden=true;openEdit(w.id)};
+  $('cardDel').onclick=()=>{$('cardPop').hidden=true;openEdit(w.id,true)};
 }
 
 let voice=null;
@@ -767,8 +794,10 @@ function updUndo(){const b=$('undo');if(b)b.disabled=!UNDO.length||!S.day||UNDO[
 
 
 const SHEET_ID='1jj7pKBB2QX6nzerdErMeTBGyYTVZY1ju-8OYekHcxN0',SHEET_NAME='🇬🇷 Словник';
-async function fetchSheet(){
-  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(SHEET_NAME)}`;
+// інші вкладки документа: рядки з 1 в колонках A і B (та E і F для фраз) → колода з назвою вкладки
+const TABS=['⚠️ Правила','Пісні','🤝 Представлення','👋 Привітання','🚗 Автомобіль','🌦️ Погода','🍽️ Кафе','💊 Аптека / Лікар','🛒 Магазин','🚌 Транспорт','Листи','🖼 Опис картинок','🔢 Числа','📎 Різне','⚠️ Абетка','Скороговорки'];
+async function fetchSheet(name=SHEET_NAME){
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(name)}`;
   let r;try{r=await fetch(url,{cache:'no-store'})}catch(e){throw new Error('net')}
   const t=await r.text();
   if(!r.ok||/^\s*</.test(t))throw new Error('access');
@@ -784,13 +813,15 @@ function phrasesFromRows(rows,all){
   return out;
 }
 function ensureDeck(id,name){if(!catOf(id))S.cats.push({id,emoji:'',name});}
-function mergeWords(list,deck,kind){
+function mergeWords(list,deck,kind,noSteal){
   if(S.source==='new')S.source='sheet';
   if(S.source==='demo'){const demoIds=new Set(S.words.filter(w=>!w.custom).map(w=>w.id));S.words=S.words.filter(w=>w.custom);for(const k of Object.keys(S.cards))if(demoIds.has(k.split(':')[0]))delete S.cards[k];S.days={};S.day=null;S.source='sheet'}
   const have=new Map(S.words.map(w=>[w.id,w]));let added=0;
-  for(const w of list){const ex=have.get(w.id);if(ex){if(!ex.custom){ex.cat=deck;ex.note=w.note;ex.tense=w.tense;ex.src=kind}continue}w.cat=deck;w.src=kind;S.words.push(w);have.set(w.id,w);added++}
+  const del=new Set(S.del||[]);
+  for(const w of list){if(del.has(w.id))continue;const ex=have.get(w.id);if(ex){if(noSteal&&(ex.custom||ex.src!==kind))continue; // слово вже є в іншій колоді — не дублюємо
+    if(!ex.custom){ex.cat=deck;if(!ex.edited){ex.note=w.note;ex.tense=w.tense}ex.src=kind}continue}w.cat=deck;w.src=kind;S.words.push(w);have.set(w.id,w);added++}
   // mirror the sheet: drop sheet cards of this kind that are no longer in the table (manual cards stay)
-  const keep=new Set(list.map(w=>w.id));
+  const keep=new Set(list.filter(w=>!del.has(w.id)).map(w=>w.id));
   const srcOf=w=>w.src||(w.custom?'':(w.cat==='words'?'w':w.cat==='phrases'?'p':''));
   const gone=S.words.filter(w=>!w.custom&&srcOf(w)===kind&&!keep.has(w.id)).map(w=>w.id);
   if(gone.length){const g=new Set(gone);S.words=S.words.filter(w=>!g.has(w.id));for(const k of Object.keys(S.cards))if(g.has(k.split(':')[0]))delete S.cards[k];if(S.build)for(const id of gone)delete S.build[id];if(S.ex)for(const m in S.ex)for(const id of gone)delete S.ex[m][id]}
@@ -807,6 +838,43 @@ function applySync(rows,kind){
   S.sync=S.sync||{};S.sync[kind]=Date.now();
   return {...r,total:list.length};
 }
+async function syncTabs(){ // повертає {added,removed}; помилки окремих вкладок ігноруються
+  let added=0,removed=0;
+  const res=await Promise.all(TABS.map(t=>fetchSheet(t).then(rows=>({t,rows}),()=>null)));
+  for(const x of res){if(!x)continue;
+    const rows=x.rows.map(r=>{r=[...r];const one=i=>(r[i]||'').trim()==='1';if(!one(0))r[1]='';if(!one(4))r[5]='';return r}); // вивчене = 1 в A і B (фрази: E і F)
+    const id='tab:'+x.t,kind='t:'+x.t,list=[...fromRows(rows),...phrasesFromRows(rows)];
+    const had=S.words.some(w=>w.src===kind);
+    if(!list.length&&!had)continue;
+    if(list.length&&!catOf(id))S.cats.push({id,emoji:'',name:x.t,tab:1});
+    const r=mergeWords(list,id,kind,true);added+=r.added;removed+=r.removed;
+    if(!S.words.some(w=>w.cat===id)){S.cats=S.cats.filter(c=>c.id!==id);if(S.deck===id)S.deck='all'} // порожню колоду вкладки прибираємо
+  }
+  return {added,removed,total:S.words.filter(w=>String(w.src||'').startsWith('t:')).length};
+}
+// ---------- редагування / видалення картки ----------
+function curWord(){const D=S.day;if(!D||!D.queue.length)return null;const id=D.queue[0].split(':')[0];return S.words.find(w=>w.id===id)||null}
+let editId=null;
+function openEdit(id,del){const w=S.words.find(x=>x.id===id);if(!w)return;editId=id;
+  $('eGr').value=w.gr;$('eUa').value=w.ua;$('eNote').value=w.note||'';
+  $('eInfo').textContent=w.custom?'':'Слово з Google-таблиці: зміни збережуться в застосунку, синхронізація їх не перезапише. Видалене слово не повернеться при синхронізації.';
+  const b=$('eDel');b.dataset.sure='';b.textContent='Видалити';
+  $('dlgEdit').showModal();if(del)b.click()}
+$('eForm').onsubmit=e=>{e.preventDefault();const w=S.words.find(x=>x.id===editId);if(!w)return;
+  const gr=$('eGr').value.trim(),ua=$('eUa').value.trim();if(!gr||!ua)return;
+  w.gr=gr;w.ua=ua;w.note=$('eNote').value.trim();if(!w.custom)w.edited=true;
+  save();$('dlgEdit').close();render();if(!$('vSearch').hidden)doSearch();toast('Картку збережено')};
+$('eDel').onclick=()=>{const b=$('eDel');
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Точно видалити?';return}
+  delWord(editId);$('dlgEdit').close();toast('Картку видалено')};
+function delWord(id){const w=S.words.find(x=>x.id===id);if(!w)return;
+  if(!w.custom){S.del=S.del||[];if(!S.del.includes(id))S.del.push(id)} // щоб синхронізація не повернула слово з таблиці
+  S.words=S.words.filter(x=>x.id!==id);
+  for(const k of Object.keys(S.cards))if(k.split(':')[0]===id)delete S.cards[k];
+  if(S.build)delete S.build[id];if(S.ex)for(const m in S.ex)delete S.ex[m][id];
+  for(const d of Object.values(S.days))if(d){d.queue=d.queue.filter(k=>k.split(':')[0]!==id);d.done=d.done.filter(k=>k.split(':')[0]!==id);d.total=d.done.length+d.queue.length}
+  for(let i=UNDO.length-1;i>=0;i--){const u=UNDO[i];if(u.k.split(':')[0]===id)UNDO.splice(i,1);else{u.queue=u.queue.filter(k=>k.split(':')[0]!==id);u.done=u.done.filter(k=>k.split(':')[0]!==id)}}
+  save();renderDrawer();render();if(!$('vSearch').hidden)doSearch()}
 function refreshToday(){ // keep today's progress, drop deleted cards, add new ones
   const ids=new Set(S.words.map(w=>w.id)),t=today();
   for(const id of Object.keys(S.days)){const d=S.days[id];if(!d||d.date!==t||id!==S.deck){S.days[id]=null;continue}
@@ -814,17 +882,18 @@ function refreshToday(){ // keep today's progress, drop deleted cards, add new o
   S.day=S.days[S.deck]||null;
   if(S.day){const before=S.day.queue.length;build(1);S.day.total=S.day.done.length+S.day.queue.length}
 }
-async function runSync(kind){
+async function runSync(){ // одна кнопка: слова + фрази з вкладки «🇬🇷 Словник»
   if(sb&&!user){toast('Спочатку увійди через Google');return}
-  const btn=$(kind==='w'?'syncWords':'syncPhrases');if(btn.classList.contains('busy'))return;
+  const btn=$('syncDict');if(btn.classList.contains('busy'))return;
   btn.classList.add('busy');
   try{
-    const r=applySync(await fetchSheet(),kind);
-    if(r.empty){toast(kind==='w'?'Не знайшов вивчених слів у таблиці':'Не знайшов вивчених фраз у таблиці');return}
-    if(r.added||r.removed)refreshToday();
+    const rows=await fetchSheet(),rw=applySync(rows,'w'),rp=applySync(rows,'p'),rt=await syncTabs();
+    if(rw.empty&&rp.empty&&!rt.added){toast('Не знайшов вивчених слів і фраз у таблиці');return}
+    const add=rw.added+rp.added+rt.added,rem=rw.removed+rp.removed+rt.removed;
+    if(add||rem)refreshToday();
     save();fillCatSelect();render();syncInfo();
-    const parts=[];if(r.added)parts.push('додано '+r.added);if(r.removed)parts.push('видалено '+r.removed);
-    toast((parts.length?parts.join(' · ').replace(/^./,c=>c.toUpperCase()):'Без змін')+` · усього ${r.total}`);
+    const parts=[];if(add)parts.push('додано '+add);if(rem)parts.push('видалено '+rem);
+    toast((parts.length?parts.join(' · ').replace(/^./,c=>c.toUpperCase()):'Без змін')+` · слів ${rw.total||0}, фраз ${rp.total||0}`+(rt.total?`, з інших вкладок ${rt.total}`:''));
   }catch(e){toast(e.message==='access'?'Немає доступу до таблиці. Відкрий її для перегляду за посиланням.':'Синхронізація працює у версії на GitHub Pages (тут превʼю не має доступу до інтернету).')}
   finally{btn.classList.remove('busy')}
 }
@@ -834,13 +903,14 @@ async function autoSync(){ // silent dictionary sync once per app launch
   try{
     const rows=await fetchSheet();let add=0,rem=0;
     for(const k of ['w','p']){const r=applySync(rows,k);add+=r.added;rem+=r.removed}
+    try{const rt=await syncTabs();add+=rt.added;rem+=rt.removed}catch(e){}
     if(add||rem){refreshToday();save();fillCatSelect();render();
       const parts=[];if(add)parts.push('нових карток: '+add);if(rem)parts.push('видалено: '+rem);toast('Словник оновлено · '+parts.join(' · '))}
     else save(true);
   }catch(e){}
 }
 function syncInfo(){const f=t=>t?'Остання: '+new Date(t).toLocaleString('uk-UA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Ще не виконувалась';
-  $('swInfo').textContent=f(S.sync&&S.sync.w);$('spInfo').textContent=f(S.sync&&S.sync.p)}
+  const t=S.sync?Math.max(S.sync.w||0,S.sync.p||0):0;$('sdInfo').textContent=f(t)}
 function parseCSV(txt){
   const rows=[];let row=[],f='',q=false;
   for(let i=0;i<txt.length;i++){const ch=txt[i];
@@ -888,7 +958,7 @@ $('dVer').textContent='Версія '+VERSION;
 function openDrawer(o){$('drawer').classList.toggle('open',o);$('scrim').hidden=!o;if(o)renderDrawer();}
 $('menu').onclick=()=>openDrawer(true);
 $('deckMenu').onclick=e=>{e.stopPropagation();$('deckPop').hidden=!$('deckPop').hidden};
-document.addEventListener('click',e=>{if(!e.target.closest('.dmw'))$('deckPop').hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('.dmw'))$('deckPop').hidden=true;if(!e.target.closest('.cmw')){const p=$('cardPop');if(p)p.hidden=true}});
 $('deckDel').onclick=()=>{$('deckPop').hidden=true;const c=catOf(S.deck);if(!c)return;const n=S.words.filter(w=>w.cat===c.id).length;
   $('delTitle').textContent=`Видалити «${c.name}»?`;
   $('delInfo').textContent=n?`Колоду буде видалено. ${n} ${plural(n,'картка залишиться','картки залишаться','карток залишаться')} в «Усі картки» разом із прогресом.`:'Колода порожня, її буде видалено.';
@@ -956,10 +1026,10 @@ function doSearch(){
   const q=norm($('q').value.trim());
   const res=S.words.filter(w=>!q||norm(w.gr).includes(q)||norm(w.ua).includes(q));
   $('qInfo').textContent=q?`Знайдено: ${res.length}`:`Усього слів: ${res.length}`;
-  $('qList').innerHTML=res.slice(0,300).map(w=>{const l=lvlOf(w);return `<li><div class="w"><b lang="el">${esc(w.gr)}</b><span>${esc(w.ua)}</span><small>${catOf(w.cat)&&catOf(w.cat).emoji?esc(catOf(w.cat).emoji)+' ':''}${[l===null?'нове':'рівень '+l+' з 5',w.tense,...String(w.note||'').split(' · ')].filter(Boolean).map(x=>esc(cap1(x))).join(' · ')}</small></div><button class="say" data-gr="${esc(w.gr)}" aria-label="Озвучити">${IC.spk}</button></li>`}).join('');
+  $('qList').innerHTML=res.slice(0,300).map(w=>{const l=lvlOf(w);return `<li data-id="${esc(w.id)}" title="Редагувати"><div class="w"><b lang="el">${esc(w.gr)}</b><span>${esc(w.ua)}</span><small>${catOf(w.cat)&&catOf(w.cat).emoji?esc(catOf(w.cat).emoji)+' ':''}${[l===null?'нове':'рівень '+l+' з 5',w.tense,...String(w.note||'').split(' · ')].filter(Boolean).map(x=>esc(cap1(x))).join(' · ')}</small></div><button class="say" data-gr="${esc(w.gr)}" aria-label="Озвучити">${IC.spk}</button></li>`}).join('');
 }
 $('q').oninput=doSearch;
-$('qList').onclick=e=>{const b=e.target.closest('.say');if(b)speak(b.dataset.gr,b)};
+$('qList').onclick=e=>{const b=e.target.closest('.say');if(b){speak(b.dataset.gr,b);return}const li=e.target.closest('li[data-id]');if(li)openEdit(li.dataset.id)};
 /* ---------- Навчання ---------- */
 const PREVIEW_PHRASES=[['Είμαι στο σπίτι','Я вдома'],['Η μητέρα είναι στο σπίτι','Мама вдома'],['Εγώ μένω στην Πάφο','Я живу в Пафосі'],['Τη Δευτέρα δουλεύω από το σπίτι','У понеділок я працюю вдома'],['Μου αρέσουν τα ελληνικά τραγούδια','Мені подобаються грецькі пісні'],['Ο καφές εδώ είναι καλός','Кава тут хороша']];
 const PREVIEW_WORDS=[['το σπίτι','Будинок',''],['η μητέρα','Мама',''],['ο φίλος','Друг',''],['το νερό','Вода',''],['η θάλασσα','Море',''],['ο καφές','Кава',''],['δουλεύω','Я працюю','Теперішній час'],['δουλεύεις','Ти працюєш','Теперішній час'],['δούλεψα','Я працював','Минулий час'],['θα δουλέψω','Я працюватиму','Майбутній час'],['θα δουλέψεις','Ти працюватимеш','Майбутній час'],['θα γράψω','Я напишу','Майбутній час'],['δουλεύουμε','Ми працюємо','Теперішній час'],['γράφω','Я пишу','Теперішній час'],['γράφεις','Ти пишеш','Теперішній час'],['έγραψα','Я написав','Минулий час']];
@@ -1274,8 +1344,7 @@ $('openTheme').onclick=()=>$('dlgTheme').showModal();
 themeSet(themeGet());
 const sView=a=>{$('sList').hidden=a;$('sAbout').hidden=!a;$('sBack').hidden=!a;$('sTitle').textContent=a?'Про додаток':'Налаштування'};
 $('gear').onclick=()=>{sView(false);syncInfo();renderAccount();$('dlg').showModal()};
-$('syncWords').onclick=()=>runSync('w');
-$('syncPhrases').onclick=()=>runSync('p');
+$('syncDict').onclick=()=>runSync();
 $('openAbout').onclick=()=>sView(true);
 $('sBack').onclick=()=>sView(false);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -1304,6 +1373,14 @@ if(!ONLINE_HOST&&!S.words.length){
   const ws=T.map(([g,u,n,t])=>({...mkWord(g,u,n,t),cat:'words'})),ids=new Set(ws.map(w=>w.id));
   for(const [g,u,t] of PREVIEW_WORDS){const w={...mkWord(g,u,'',t),cat:'words'};if(!ids.has(w.id)){ids.add(w.id);ws.push(w)}}
   S.words=ws;S.source='demo';
+}
+// превʼю: тестова колода з вкладки «🤝 Представлення» — як буде після синхронізації
+if(!ONLINE_HOST&&!catOf('tab:🤝 Представлення')){
+  const P=[["Πόσο χρονών είσαι;", "Скільки тобі років?", ""], ["Είμαι σαράντα χρονών", "Мені 40 років", ""], ["Είμαι παντρεμένος", "Я одружений", ""], ["Έχω δύο παιδιά, δύο αγόρια", "У мене двоє дітей, два хлопчики", ""], ["Τι δουλειά κάνεις;", "Ким ти працюєш?", ""], ["Δουλεύω σε μια εταιρεία", "Я працюю в компанії", ""], ["Είμαι εργαζόμενος σε μια εταιρεία πληροφορικής", "Я працівник IT-компанії", ""], ["Είμαι μηχανικός διασφάλισης ποιότητας λογισμικού", "Я інженер з контролю якості програмного забезпечення", ""], ["Δουλεύω στην πληροφορική ως μηχανικός QA", "Я працюю в IT як QA-інженер", ""], ["Πού μένεις;", "Де ти живеш?", ""], ["Πού μένετε;", "Де ви живете?", ""], ["Μένω στην Κύπρο, στην Πάφο", "Я живу на Кіпрі, в Пафосі", ""], ["Είμαι μόνιμος κάτοικος Κύπρου", "Я є постійним мешканцем Кіпру", ""], ["Πώς σε λένε;", "Як тебе звати?", "На ТИ. Більш розмовне, дружнє, неформальне"], ["Πώς σας λένε;", "Як вас звати?", "На ВИ"], ["Πώς σε λένε εσένα;", "А тебе як звати?", ""], ["Ποιο είναι το όνομά σου;", "Яке твоє ім’я?", "Формальніше, трохи офіційніше, підходить у класі, на роботі, з незнайомими людьми"], ["Με λένε Αλέξανδρο", "Мене звати Олександр", "Більш розмовне, дружнє, неформальне"], ["Το όνομά μου είναι Αλέξανδρος", "Моє ім’я Олександр", "Формальніше, трохи офіційніше, підходить у класі, на роботі, з незнайомими людьми"], ["Χαίρω πολύ", "Радий знайомству", ""], ["Από πού είσαι;", "Звідки ти?", "На ТИ"], ["Από πού είστε;", "Звідки ви?", "На ВИ"], ["Είμαι από την Ουκρανία 🇺🇦", "Я з України", ""], ["Είμαι Ουκρανός", "Я українець", ""], ["Το τηλέφωνό μου είναι εννέα⁹ πέντε⁵ έντεκα¹¹ τέσσερα⁴ ενενήντα εννέα⁹⁹ δύο²", "Мій номер телефону 95114992", ""]];
+  S.cats.push({id:'tab:🤝 Представлення',emoji:'',name:'🤝 Представлення',tab:1});
+  const ids=new Set(S.words.map(w=>w.id));
+  for(const [g,u,n] of P){const w={...mkWord(g,u,n,''),cat:'tab:🤝 Представлення',src:'t:🤝 Представлення'};if(!ids.has(w.id)){ids.add(w.id);S.words.push(w)}}
+  S.days={};S.day=null;save();
 }
 render();renderAccount();
 gate('loading');
@@ -1424,11 +1501,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 /* 🔊 на лицьовій стороні — у верхньому правому куті замість орнаменту, на рівні бейджа */
 .card .say{width:40px;height:40px} /* фон при натисканні не виходить за рамку */
 .card .say svg{width:28px;height:28px}
-.side:not(.back)>.say{top:16px;right:16px}
+.side:not(.back)>.say{top:auto;bottom:var(--fsb,16px);right:16px}
+.card:has(.back) .side:not(.back)>.say{bottom:7px}
 .side{position:relative}
 .back>.say{top:auto;bottom:11.5px;right:-2px}
-.card:has(.back>.say)::before{background-size:24px 24px,24px 24px,24px 24px,0 0}
-.card:has(.side:not(.back)>.say)::before{background-size:24px 24px,0 0,24px 24px,24px 24px}
+.card::before{background-size:24px 24px,0 0,24px 24px,24px 24px} /* верхній правий кут — під ⋯ */
+.card:has(.back>.say)::before,.card:not(:has(.back)):has(.say)::before{background-size:24px 24px,0 0,24px 24px,0 0} /* нижній правий — під 🔊 */
+.cmw{position:absolute;top:13px;right:13px;z-index:3}
+.cmenu{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mute);cursor:pointer}
+.cmenu svg{width:22px;height:22px}
+@media (hover:hover){.cmenu:hover{background:var(--bg);color:var(--ink)}}
+.cmw .pop{top:44px;right:0}
 .txt{font-weight:600;letter-spacing:-.01em}
 .hint2{bottom:24px}
 .tpill{left:50%;right:auto;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap}
