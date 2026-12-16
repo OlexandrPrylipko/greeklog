@@ -306,9 +306,14 @@ body.locked{overflow:hidden}
 .bigsay.on svg{color:var(--ok)}
 .bigsay span{color:var(--mute)}
 #lMenu[hidden],#lBuild[hidden],.bres[hidden]{display:none}
-.lhead{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px;margin:-8px 0 0 -10px;height:28px}
+.lhead{display:grid;grid-template-columns:44px 1fr auto auto;align-items:center;gap:6px;margin:-8px 0 0 -10px;height:28px}
 
 .lcount{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.extime{display:inline-flex;align-items:center;gap:5px;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.extime svg{width:15px;height:15px}
+.extime i{font-style:normal}
+.extime+.lcount{margin-left:6px}
+.extime.paused{opacity:.55}
 .bprompt{font-size:clamp(20px,5vw,26px);font-weight:500;line-height:1.3;padding:0}
 .bans{min-height:76px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:12px;border:2px dashed var(--line);border-radius:16px}
 .bans.ok{border-color:var(--ok);border-style:solid}
@@ -328,7 +333,13 @@ body.locked{overflow:hidden}
 .bres.ok b{color:var(--ok)}
 .bres.bad b{color:var(--bad)}
 .bres span{font-size:17px}
+.xdiff{margin-top:10px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--bad) 35%,transparent);font-size:15px;line-height:1.45;color:var(--ink)}
+.xdiff p{margin:2px 0}
+.xdiff b{display:inline!important;color:var(--ink)!important;margin:0!important}
 .bacts .primary{width:100%}
+.bacts .sec{width:100%;margin-top:12px;min-height:52px;border-radius:14px;font:inherit;font-size:17px;font-weight:600;background:transparent;color:var(--accent);border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--line));cursor:pointer}
+@media (hover:hover){.bacts .sec:hover{background:var(--accent-soft)}}
+.bacts .sec[hidden]{display:none}
 .bacts .primary[disabled]{opacity:.4}
 .vt{margin:0}
 .sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;color:var(--mute)}
@@ -388,19 +399,19 @@ body.locked{overflow:hidden}
         <div class="menu" id="lModes"></div>
       </div>
       <div id="lBuild" hidden>
-        <div class="lhead"><button class="ico" id="bBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="bTitle">Склади фразу</b><span class="lcount" id="bCount"></span></div>
+        <div class="lhead"><button class="ico" id="bBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="bTitle">Склади фразу</b><span class="extime" id="bTime" title="Час на вправи сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><i></i></span><span class="lcount" id="bCount"></span></div>
         <div class="bprompt" id="bPrompt"></div>
         <div class="bans" id="bAns"></div>
         <div class="bdone" id="bDone" hidden></div>
         <div class="bbox"><div class="bbank" id="bBank"></div><div class="bres" id="bRes" hidden></div></div>
-        <div class="bacts"><button class="primary" id="bCheck">Перевірити</button></div>
+        <div class="bacts"><button class="primary" id="bCheck">Перевірити</button><button class="sec" id="bHome" hidden>Повернутися в головне меню</button></div>
       </div>
       <div id="lEx" hidden>
-        <div class="lhead"><button class="ico" id="xBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="xTitle"></b><span class="lcount" id="xCount"></span></div>
+        <div class="lhead"><button class="ico" id="xBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="xTitle"></b><span class="extime" id="xTime" title="Час на вправи сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><i></i></span><span class="lcount" id="xCount"></span></div>
         <div class="xq" id="xQ"></div>
         <div class="xopts" id="xOpts"></div>
         <div class="bres xres" id="xRes" hidden></div>
-        <div class="bacts"><button class="primary" id="xNext" hidden>Далі</button></div>
+        <div class="bacts"><button class="primary" id="xNext" hidden>Далі</button><button class="sec" id="xHome" hidden>Повернутися в головне меню</button></div>
       </div>
     </div>
   </div>
@@ -507,6 +518,13 @@ ul.list li span{color:var(--mute);text-align:end}
     <div class="row"><button class="btn-bad" id="tdReset">Обнулити</button><button class="pill" data-close>Закрити</button></div>
   </div>
 </dialog>
+<dialog id="dlgGoal">
+  <div class="dlg">
+    <div class="sh"><h2 tabindex="-1" autofocus>Бажаний час занять</h2><button class="x-btn" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="muted gnote">Скільки часу на день таймер відраховує до нуля.</p>
+    <div class="topts g2" id="goalSeg" role="radiogroup" aria-label="Бажаний час занять"></div>
+  </div>
+</dialog>
 <dialog id="dlgTheme">
   <div class="dlg">
     <div class="sh"><h2 tabindex="-1" autofocus>Тема</h2><button class="x-btn" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -560,6 +578,7 @@ ul.list li span{color:var(--mute);text-align:end}
       <button class="mrow" id="syncDict"><span class="mt"><span>Синхронізувати словник</span><small id="sdInfo"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></button>
     </div>
     <div class="menu themebox">
+      <button class="mrow" id="openGoal"><span>Бажаний час занять</span><span class="mval"><span id="goalVal"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="mrow" id="openTheme"><span>Тема</span><span class="mval"><span id="themeVal"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     </div>
     <div class="menu" style="margin-top:12px">
@@ -586,7 +605,7 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.2.4';
+const VERSION='0.2.5';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
 
@@ -1000,9 +1019,9 @@ function renderTimeStats(){
   const days=[...Array(7)].map((_,i)=>addDays(t,i-6)),secs=days.map(daySec),wsum=secs.reduce((a,b)=>a+b,0),wact=secs.filter(s=>s>=MIN).length;
   const hmFull=s=>{const m=Math.round(s/60),H=Math.floor(m/60),M=m%60;return [H?`${H} ${plural(H,'година','години','годин')}`:'',M||!H?`${M} ${plural(M,'хвилина','хвилини','хвилин')}`:''].filter(Boolean).join(' ')};
   $('stTime').innerHTML=`<div class="tile ttile" disabled><small class="tl">Днів підряд</small><b>🔥 ${streak}</b><small class="ta">${streak?'Середній час <span class="nb">'+hmFull(sum/streak)+'</span>':'Почни сьогодні'}</small></div><div class="tile ttile" disabled><small class="tl">За останні 7 днів</small><b>📊 ${hm(wsum)}</b><small class="ta">${wact?'Середній час <span class="nb">'+hmFull(wsum/wact)+'</span>':'Ще немає занять'}</small></div>`;
-  const mx=Math.max(GOAL_SEC,...secs),WD=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
-  $('stWeek').innerHTML=`<div class="wgoal" style="bottom:calc(26px + ${GOAL_SEC/mx*100}% * (100% - 48px) / 100%)"><span>3 год</span></div>`+days.map((dt,i)=>{const s=secs[i],h=s/mx*100,dd=new Date(dt+'T12:00');
-    return `<div class="wcol${dt===t?' today':''}${s>=GOAL_SEC?' goal':''}"><small>${s>=MIN?(s/3600).toFixed(1).replace('.0','')+' год':''}</small><div class="wbar"><i style="height:${h}%"></i></div><span>${WD[dd.getDay()]}</span></div>`}).join('');
+  const mx=Math.max(goal(),...secs),WD=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+  $('stWeek').innerHTML=`<div class="wgoal" style="bottom:calc(26px + ${goal()/mx*100}% * (100% - 48px) / 100%)"><span>${goalLbl(goal())}</span></div>`+days.map((dt,i)=>{const s=secs[i],h=s/mx*100,dd=new Date(dt+'T12:00');
+    return `<div class="wcol${dt===t?' today':''}${s>=goal()?' goal':''}"><small>${s>=MIN?(s/3600).toFixed(1).replace('.0','')+' год':''}</small><div class="wbar"><i style="height:${h}%"></i></div><span>${WD[dd.getDay()]}</span></div>`}).join('');
 }
 function renderDict(){
   // у превʼю (без входу) — тестові дані, щоб було видно, як виглядає
@@ -1065,9 +1084,23 @@ function poolFor(m){const s=modeOf(m).src;return s==='p'?phrasePool():s==='n'?no
 function exStore(m){if(m==='build'){S.build=S.build||{};return S.build}S.ex=S.ex||{};return S.ex[m]=S.ex[m]||{}}
 function exDayN(){const t=today();if(!S.exDay||S.exDay.date!==t)S.exDay={date:t,n:{},r:{}};S.exDay.r=S.exDay.r||{};return S.exDay.n}
 const exDayR=()=>(exDayN(),S.exDay.r);
+// окремий таймер вправ: іде лише всередині вправи (не на екрані «Готово!»), з тими ж правилами паузи, що й головний
+const exSec=()=>{exDayN();const t=S.exDay.t||{};return Object.values(t).reduce((a,b)=>a+(+b||0),0)};
+const fmtDur=x=>{const h=Math.floor(x/3600),m=Math.floor(x/60)%60,s=x%60;return h?`${h} год ${m} хв`:m?`${m} хв ${s} с`:`${s} с`};
+const fmtClock=x=>{const h=Math.floor(x/3600),m=Math.floor(x/60)%60,s=x%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):m)+':'+p(s)};
+const inExercise=()=>!$('vLearn').hidden&&((!$('lEx').hidden&&$('xHome').hidden)||(!$('lBuild').hidden&&$('bHome').hidden));
+function renderExTime(){const s=fmtClock(exSec()),on=timerOn()&&inExercise();for(const id of ['xTime','bTime']){const e=$(id);if(!e)continue;e.querySelector('i').textContent=s;e.classList.toggle('paused',!on)}}
+const WEAK_FIRST={has:()=>true}; // у всіх вправах першими йдуть слова, які погано знаєш у картках
+const cardRank=w=>({weak:0,mid:1,new:2,good:3})[classify(w)];
+const byWeak=arr=>shuffle([...arr]).sort((a,b)=>cardRank(a)-cardRank(b)); // у межах групи — випадково
 function exPick(m,pool,n){
   const st=exStore(m),t=today(),due=[],fresh=[];
   for(const p of pool){const s=st[p.id];if(!s||!s.seen)fresh.push(p);else if(s.due<=t)due.push([p,s.l])}
+  if(WEAK_FIRST.has(m)){ // «Погано знаю» → «Вчу» → решта; серед рівних — спершу ті, що вправа сама просить повторити
+    const all=[...due.filter(x=>x[1]<=1).map(x=>x[0]),...due.filter(x=>x[1]>1).map(x=>x[0]),...fresh];
+    const prio=new Map(all.map((p,i)=>[p.id,i<due.length?0:1]));
+    return shuffle(all).sort((a,b)=>cardRank(a)-cardRank(b)||prio.get(a.id)-prio.get(b.id)).slice(0,n);
+  }
   return [...shuffle(due.filter(x=>x[1]<=1)).map(x=>x[0]),...shuffle(due.filter(x=>x[1]>1)).map(x=>x[0]),...shuffle(fresh)].slice(0,n);
 }
 function exAnswer(m,id,ok,first){ // 5 first-try wins = mastered
@@ -1079,6 +1112,58 @@ function exAnswer(m,id,ok,first){ // 5 first-try wins = mastered
 const exLeft=m=>Math.max(0,modeOf(m).q-(exDayN()[m]||0));
 const exAvail=m=>exPick(m,poolFor(m),1e9).length;
 const pickN=(arr,n)=>shuffle([...arr]).slice(0,n);
+/* схожі за змістом варіанти: тема (за українськими основами), спільний корінь, та сама форма */
+const TOPICS=[
+ 'лікар лікарн медсестр медбрат аптек ліки хвор біль болить здоров температур рецепт пацієнт стоматолог зуб кашель застуд таблетк лікуванн',
+ 'хліб мяс риб сир молок овоч фрукт яблук апельсин помаранч банан сніданок обід вечер суп салат кав чай вод вин пив цукор сіль яйц торт ресторан їжа їсти пити голод смачн тарілк виделк ложк ніж склянк',
+ 'мам тат батьк син доч брат сестр дідус бабус дружин чолов дит родин сімя онук хлопчик дівчин',
+ 'будин дім квартир кімнат кухн спальн ванн двер вікн стіл стілец ліжк сад дах балкон підлог стін шаф ключ',
+ 'понеділ вівтор серед четвер пятниц субот неділ вихідн ранок ранк вечір день дні ніч тижд місяц рік року сьогодні завтра вчора годин хвилин зим весн літ осін',
+ 'дощ сніг сонц вітер хмар холод тепл спек погод грім туман',
+ 'машин автомобіл автобус таксі поїзд літак велосипед дорог вулиц зупинк аеропорт бензин водій квиток мотоцикл корабел',
+ 'робот офіс компан вчител учител учн школ урок клас студент університет начальник колег зарплат працю',
+ 'місто міст магазин банк пошт парк пляж мор гор село площ церкв музей готел кафе',
+ 'одяг сороч штан сукн взутт черевик куртк шапк пальт спідниц шкарпет',
+ 'червон синій синя зелен жовт білий біла чорн сір рожев фіолет помаранчев',
+ 'голов рук ног око очі вух ніс рот волосс серц спин живіт палец обличч',
+ 'йти іду йду їду їжджу ходж ходи біга приход приїж виход заход піднял підня підніма спуск спуст спуска сіда сідаю вста поверта поїха пішов прийш вийш зайш',
+ 'говор кажу сказ пита запит відповіда розмовля чую слуха бачу бачи диви читаю пишу',
+ 'щаслив сумн радий рада втом злий люблю подоба боюс хвилю',
+ 'купу продаю плачу гроші ціна коштує дорог дешев євро рахунок',
+].map(t=>t.split(' '));
+const uaN=s=>norm(s).replace(/['’ʼ]/g,'');
+const PRONS=new Set('я ти він вона воно ми ви вони мене тебе його її нас вас їх мій моя моє мої твій твоя твоє твої наш наша наше наші ваш ваша ваше ваші їхній їхня їхнє їхні цей ця це ці той та те ті'.split(' ').map(x=>norm(x)));
+const PRON=ua=>{const ws=uaN(ua).split(/[^a-zа-яіїєґ]+/).filter(Boolean);return ws.length>0&&ws.every(x=>PRONS.has(x))};
+const topicsOf=ua=>{const n=uaN(ua);const r=new Set();TOPICS.forEach((ws,i)=>{if(ws.some(k=>n.split(/[^a-zа-яіїєґ]+/).some(w=>w.startsWith(k))))r.add(i)});return r};
+const grBase=g=>norm(g).split(' / ')[0].replace(/^(ο|η|το|οι|τα|θα|να)\s+/,'').trim();
+const grArt=g=>(norm(g).match(/^(ο|η|το|οι|τα)\s/)||[])[1]||'';
+const uaBase=u=>uaN(u).split('/')[0].replace(/^(я|ти|він|вона|воно|ми|ви|вони)\s+/,'').trim();
+const pref=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i};
+function similarOpts(w,cands,n){
+  const T=topicsOf(w.ua),gb=grBase(w.gr),ub=uaBase(w.ua),art=grArt(w.gr),seen=new Set([norm(w.ua)]);
+  const scored=[];
+  const skip=[];const fut=x=>/^θα\s/.test(norm(x.gr))||/^майбутн/.test(norm(x.tense||'')),wf=fut(w);
+  for(const c of shuffle([...cands])){const k=norm(c.ua);if(!c.ua||seen.has(k))continue;
+    if(fut(c)!==wf&&(wf||c.tense)){skip.push(c.ua);continue} // майбутній час (θα) видно одразу — не змішуємо з теперішнім / минулим
+    seen.add(k);
+    let sc=0;for(const t of topicsOf(c.ua))if(T.has(t))sc+=10;
+    const cb=grBase(c.gr),gp=Math.max(pref(gb,cb),pref(gb.replace(/^ε/,''),cb),pref(gb,cb.replace(/^ε/,''))),up=pref(ub,uaBase(c.ua));
+    const fam=(x,a,b)=>x>=5||(x>=4&&Math.abs(a.length-b.length)<=3);
+    if(fam(gp,gb,cb)||fam(up,ub,uaBase(c.ua)))sc+=30; // те саме слово в іншій формі: інша особа / час, однина ↔ множина
+    else if(gp===3)sc+=2;
+    if(PRON(w.ua)&&PRON(c.ua))sc+=15; // займенники — з займенниками
+    const ca=grArt(c.gr);if(art&&ca===art)sc+=3;else if(art&&ca)sc+=1;
+    if((w.tense||'')&&c.tense===w.tense)sc+=2; // теперішній і минулий — упереміш
+    const pr=x=>(uaN(x).match(/^(я|ти|він|вона|воно|ми|ви|вони)[\s/]/)||[])[1]||'';if(pr(w.ua)&&pr(w.ua)===pr(c.ua))sc+=3; // та сама особа
+    if(!art&&!grArt(c.gr)&&gb.length>3&&gb.slice(-3)===grBase(c.gr).slice(-3))sc+=3; // те саме закінчення дієслова
+    if(/^θα\s/.test(norm(w.gr))===/^θα\s/.test(norm(c.gr))&&/^θα\s/.test(norm(w.gr)))sc+=3;
+    scored.push([c.ua,sc])}
+  scored.sort((a,b)=>b[1]-a[1]);
+  const good=scored.filter(x=>x[1]>=6),top=shuffle(good.slice(0,6)).slice(0,n).map(x=>x[0]);
+  for(const [u] of scored){if(top.length>=n)break;if(!top.includes(u))top.push(u)} // решта — найближчі за формою
+  for(const u of skip){if(top.length>=n)break;if(!top.includes(u)&&norm(u)!==norm(w.ua))top.push(u)} // якщо слів замало
+  return top;
+}
 function distinctOpts(correct,cands,n){const seen=new Set([norm(correct)]),out=[];for(const c of shuffle([...cands])){const k=norm(c);if(!c||seen.has(k))continue;seen.add(k);out.push(c);if(out.length>=n)break}return out}
 /* menu */
 function buildMenu(){
@@ -1088,7 +1173,7 @@ function buildMenu(){
     const info=!has?'Немає даних — синхронізуй словник':full?'Готово на сьогодні':m.desc;
     const rr=Math.min(exDayR()[m.id]||0,m.q),right=full?`<span class="lprog ok${rr<m.q?' part':''}" title="Правильних відповідей">✓ ${rr}/${m.q}</span>`:has?`<span class="lprog">${done}/${m.q}</span>`:'';
     return `<button class="mrow lmode${full?' full':''}" data-m="${m.id}"><span class="lico li-${m.id}">${MICO[m.id]}</span><span class="mt"><span>${esc(m.title)}</span><small>${esc(info)}</small></span>${right}</button>`}).join('');
-  $('lPlan').textContent=`План на день ≈ 35–45 хв · виконано ${doneModes} з ${MODES.length}`;
+  const et=exSec();$('lPlan').textContent=doneModes===MODES.length&&et?`Усі вправи виконано за ${fmtDur(et)} 🎉`:`План на день ≈ 35–45 хв · виконано ${doneModes} з ${MODES.length}`+(et?` · ⏱ ${fmtDur(et)}`:'');
 }
 $('lModes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=modeOf(b.dataset.m);m.kind==='build'?startBuild(m.id,false):startEx(m.id,false)};
 const backToMenu=()=>{$('lBuild').hidden=true;$('lEx').hidden=true;$('lMenu').hidden=false;try{speechSynthesis.cancel()}catch(e){}buildMenu()};
@@ -1103,8 +1188,9 @@ const doneBox=t=>`<div class="donebox"><div class="xword">${esc(t.title)}</div>$
 /* ---- build-type: Склади фразу / Диктант ---- */
 const B={mode:'build',list:[],i:0,ans:[],bank:[],checked:false,right:0,tries:0,practice:false};const MAX_TRIES=3;
 function startBuild(m,practice){
+  $('bHome').hidden=true;
   B.mode=m;B.practice=!!practice;const pool=phrasePool();
-  B.list=B.practice?pickN(pool,modeOf(m).q):exPick(m,pool,exLeft(m));B.i=0;B.right=0;
+  B.list=B.practice?byWeak(pool).slice(0,modeOf(m).q):exPick(m,pool,exLeft(m));B.i=0;B.right=0;
   $('bTitle').textContent=modeOf(m).title;
   $('lMenu').hidden=true;$('lEx').hidden=true;$('lBuild').hidden=false;
   $('bDone').hidden=true;$('bPrompt').hidden=false;document.querySelector('.bbox').hidden=false;
@@ -1118,7 +1204,7 @@ function showBuildDone(nothing){
   $('bAns').hidden=true;$('bRes').hidden=true;$('bCount').textContent='';
   $('bPrompt').hidden=true;box.hidden=true;$('bAns').innerHTML='';$('bBank').innerHTML='';
   $('bDone').innerHTML=doneBox(t);$('bDone').hidden=false;
-  $('bCheck').hidden=false;$('bCheck').disabled=false;$('bCheck').textContent=t.btn;$('bCheck').onclick=()=>startBuild(B.mode,t.practice);
+  $('bCheck').hidden=false;$('bCheck').disabled=false;$('bCheck').textContent=t.btn;$('bCheck').onclick=()=>startBuild(B.mode,t.practice);$('bHome').hidden=false;
 }
 function dealBank(prev){
   const t=toks(B.list[B.i].gr);let order,k=0;
@@ -1169,6 +1255,7 @@ function checkBuild(){
   const s=$('bRes').querySelector('.say');s.onclick=()=>speak(gr,s);
   $('bCheck').disabled=false;$('bCheck').textContent='Далі';$('bCheck').onclick=()=>{B.i++;nextBuild()};
 }
+$('bHome').onclick=()=>$('bBack').click();$('xHome').onclick=()=>$('xBack').click();
 $('bBack').onclick=backToMenu;
 /* ---- multiple-choice exercises ---- */
 const X={mode:'',list:[],i:0,right:0,practice:false,item:null,answered:false};
@@ -1186,6 +1273,27 @@ const GAP_GROUPS=[
   ['πολύ','πολλά','πολλή','πολλοί','λίγο','λίγα','καλά','καλό','καλός','καλή'],
   ['τη Δευτέρα','την Τρίτη','την Τετάρτη','την Πέμπτη','την Παρασκευή','το Σάββατο','την Κυριακή'],
 ];
+// короткі пояснення для слів, які легко сплутати (показуються при помилці)
+const GLOSS={
+ 'στο':'у / на (το — сер. рід: στο σπίτι)','στη':'у / на (η — жін. рід: στη δουλειά)','στην':'у / на (η — жін. рід, перед голосною / κ π τ: στην Αθήνα)','στον':'у / на (ο — чол. рід: στον φίλο)','στα':'у / на (τα — множина сер. роду)','στους':'у / на (οι — множина чол. роду)','στις':'у / на (οι — множина жін. роду)','σε':'у / на, до (без артикля: σε μια εταιρεία)','από':'з, від; звідки','με':'з (разом з), за допомогою; також «мене»','για':'для; про; на (час)',
+ 'ο':'артикль чол. роду (однина)','η':'артикль жін. роду (однина)','το':'артикль сер. роду (однина); також «його / це»','οι':'артикль множини (чол. і жін. рід)','τα':'артикль множини сер. роду; також «їх»','τον':'артикль чол. роду — кого? що?; також «його»','την':'артикль жін. роду — кого? що?; також «її»','τη':'артикль жін. роду — кого? що? (перед приголосною)','τους':'артикль множини чол. роду — кого?; також «їх / їхній»','τις':'артикль множини жін. роду — кого?; також «їх»','του':'чий? його (чол. / сер. рід); артикль — кого? чого?','της':'чий? її; артикль жін. роду — кого? чого?','των':'чий? їхній; артикль множини — кого? чого?',
+ 'εγώ':'я','εσύ':'ти','αυτός':'він / цей','αυτή':'вона / ця','αυτό':'воно / це','εμείς':'ми','εσείς':'ви','αυτοί':'вони / ці (чол. рід)','αυτές':'вони / ці (жін. рід)','αυτά':'вони / ці (сер. рід)',
+ 'μου':'мій / моя / моє; мені','σου':'твій / твоя / твоє; тобі','μας':'наш / наша; нам, нас','σας':'ваш / ваша; вам, вас',
+ 'είμαι':'я є','είσαι':'ти є','είναι':'він / вона / воно є; вони є','είμαστε':'ми є','είστε':'ви є','ήμουν':'я був','ήταν':'він / вона / воно був(-ла); вони були','θα είμαι':'я буду',
+ 'έχω':'я маю','έχεις':'ти маєш','έχει':'він / вона має','έχουμε':'ми маємо','έχετε':'ви маєте','έχουν':'вони мають','είχα':'я мав','είχε':'він / вона мав(-ла)',
+ 'αρέσει':'подобається (одне)','αρέσουν':'подобаються (багато)','άρεσε':'сподобалось (одне)','άρεσαν':'сподобались (багато)','αρέσω':'я подобаюсь',
+ 'και':'і, та','αλλά':'але','ή':'або','που':'який, що (сполучник, без наголосу)','πού':'де? куди? (питання, з наголосом)','πως':'що (сполучник, без наголосу)','πώς':'як? (питання, з наголосом)','ότι':'що (сполучник)','όταν':'коли (не питання)','αν':'якщо',
+ 'εδώ':'тут','εκεί':'там','τώρα':'зараз','μετά':'потім, після','πριν':'перед, раніше','πάντα':'завжди','ποτέ':'ніколи','σήμερα':'сьогодні','αύριο':'завтра','χθες':'вчора',
+ 'πολύ':'дуже; багато — незмінне (прислівник): τρώω πολύ, πολύ καλά','πολλά':'багато — сер. рід, множина: πολλά λεφτά','πολλή':'багато — жін. рід, однина: πολλή δουλειά','πολλοί':'багато — чол. рід, множина: πολλοί άνθρωποι','λίγο':'трохи — незмінне (прислівник)','λίγα':'мало, кілька — сер. рід, множина','καλά':'добре — прислівник: είμαι καλά','καλό':'добрий — сер. рід','καλός':'добрий — чол. рід','καλή':'добра — жін. рід',
+};
+function glossOf(x){const n=norm(String(x).trim()),k=Object.keys(GLOSS).find(g=>norm(g)===n);if(k)return GLOSS[k];
+  const w=S.words.find(w=>{const g=norm(w.gr);return g===n||g.replace(/^(ο|η|το|οι|τα)\s+/,'')===n});
+  return w?w.ua.split('\n')[0]+(w.tense?` (${w.tense.toLowerCase()})`:''):''}
+function grOfUa(u){const n=norm(u),w=S.words.find(w=>norm(w.ua)===n);return w?w.gr:''}
+function diffNote(chosen,ans,lang){ // «у чому різниця» при помилці
+  if(lang==='el'){const a=glossOf(chosen),b=glossOf(ans);if(!a&&!b)return'';
+    return `<div class="xdiff"><p><b lang="el">${esc(chosen)}</b> — ${esc(a||'немає в словнику')}</p><p><b lang="el">${esc(ans)}</b> — ${esc(b||'немає в словнику')}</p></div>`}
+  const g=grOfUa(chosen);return g?`<div class="xdiff"><p>Ти обрав «${esc(chosen)}» — це <b lang="el">${esc(g)}</b></p></div>`:''}
 function gapConfusers(ans,id){
   const n=norm(ans),out=[];
   for(const g of GAP_GROUPS)if(g.some(x=>norm(x)===n))out.push(...g.filter(x=>norm(x)!==n&&!/\s/.test(x)));
@@ -1202,7 +1310,7 @@ function gapConfusers(ans,id){
 function makeItem(m,w){
   const words=wordPool();
   if(m==='listen'||m==='choose'){
-    return {opts:shuffle([w.ua,...distinctOpts(w.ua,words.map(x=>x.ua),3)]),ans:w.ua,say:w.gr,auto:m==='listen',
+    return {opts:shuffle([w.ua,...similarOpts(w,words.filter(x=>x.id!==w.id),3)]),ans:w.ua,say:w.gr,auto:m==='listen',
       q:m==='listen'?`<button class="bigsay" id="xSay">${IC.spk}<span>Прослухати</span></button>`:`<div class="xword" lang="el">${esc(w.gr)}</div>${w.tense?`<div class="xsub">${esc(w.tense)}</div>`:''}`,
       fb:`<span lang="el">${esc(w.gr)}</span> — ${esc(w.ua)}`,optLang:'uk'};
   }
@@ -1211,7 +1319,9 @@ function makeItem(m,w){
     // з підвохом: якщо правильна форма з θα — усі варіанти теж з θα; якщо без — жодного з θα
     const tha=x=>/^θα\s/i.test(x),bare=x=>x.replace(/^θα\s+/i,'');
     const stem=x=>norm(bare(x)).slice(0,3);
-    const verbs=verbPool().filter(x=>x.id!==w.id),same=verbs.filter(x=>stem(x.gr)===stem(w.gr));
+    const deAug=x=>norm(bare(x)).replace(/^[εη](?=[^αεηιουω])/,''); // έβρεχε → βρεχε (без приросту минулого часу)
+    const sameV=(a,b)=>stem(a)===stem(b)||deAug(a).slice(0,3)===deAug(b).slice(0,3);
+    const verbs=verbPool().filter(x=>x.id!==w.id),same=verbs.filter(x=>sameV(x.gr,w.gr)); // інші особи й минулий час того самого дієслова
     let pools;
     if(tha(w.gr))pools=[same.filter(x=>tha(x.gr)).map(x=>x.gr),verbs.filter(x=>tha(x.gr)).map(x=>x.gr),same.filter(x=>!tha(x.gr)&&!/теп/i.test(x.tense)).map(x=>'θα '+x.gr),verbs.filter(x=>!/теп/i.test(x.tense)).map(x=>'θα '+bare(x.gr))];
     else pools=[same.filter(x=>!tha(x.gr)).map(x=>x.gr),verbs.filter(x=>!tha(x.gr)&&x.tense===w.tense).map(x=>x.gr),verbs.filter(x=>!tha(x.gr)).map(x=>x.gr),verbs.map(x=>bare(x.gr))];
@@ -1233,8 +1343,9 @@ function makeItem(m,w){
 
 }
 function startEx(m,practice){
+  $('xHome').hidden=true;
   X.mode=m;X.practice=!!practice;const pool=poolFor(m);
-  X.list=X.practice?pickN(pool,modeOf(m).q):exPick(m,pool,exLeft(m));X.i=0;X.right=0;
+  X.list=X.practice?(WEAK_FIRST.has(m)?byWeak(pool).slice(0,modeOf(m).q):pickN(pool,modeOf(m).q)):exPick(m,pool,exLeft(m));X.i=0;X.right=0;
   $('xTitle').textContent=modeOf(m).title;
   $('lMenu').hidden=true;$('lBuild').hidden=true;$('lEx').hidden=false;
   if(!pool.length){$('xQ').innerHTML='<div class="xword">Поки немає даних</div><p class="muted">Синхронізуй словник у ⚙.</p>';$('xOpts').innerHTML='';$('xRes').hidden=true;$('xNext').hidden=true;$('xCount').textContent='';return}
@@ -1256,18 +1367,20 @@ $('xOpts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||X.answered)re
   [...$('xOpts').children].forEach((c,i)=>{if(norm(it.opts[i])===norm(it.ans))c.classList.add('ok');else if(c===b)c.classList.add('bad');c.disabled=true});
   if(!X.practice)exAnswer(X.mode,X.list[X.i].id,ok,true);
   $('xRes').className='bres xres '+(ok?'ok':'bad');
-  $('xRes').innerHTML=`<div><b>${ok?'Правильно!':'Ні, правильно так:'}</b><span>${it.fb}</span></div><button class="say" aria-label="Озвучити">${IC.spk}</button>`;
+  $('xRes').innerHTML=`<div><b>${ok?'Правильно!':'Ні, правильно так:'}</b><span>${it.fb}</span>${ok?'':diffNote(it.opts[+b.dataset.o],it.ans,it.optLang)}</div><button class="say" aria-label="Озвучити">${IC.spk}</button>`;
   $('xRes').hidden=false;const s=$('xRes').querySelector('.say');s.onclick=()=>speak(it.say,s);
   $('xNext').hidden=false;$('xNext').textContent='Далі';$('xNext').onclick=()=>{X.i++;showEx()};
 };
 function showExDone(nothing){
   const t=doneText(X.mode,X.right,X.list.length,X.practice,nothing);
   $('xCount').textContent='';$('xQ').innerHTML=doneBox(t);$('xQ').classList.add('isdone');$('xOpts').hidden=true;
-  $('xOpts').innerHTML='';$('xRes').hidden=true;$('xNext').hidden=false;$('xNext').textContent=t.btn;$('xNext').onclick=()=>startEx(X.mode,t.practice);
+  $('xOpts').innerHTML='';$('xRes').hidden=true;$('xNext').hidden=false;$('xNext').textContent=t.btn;$('xNext').onclick=()=>startEx(X.mode,t.practice);$('xHome').hidden=false;
 }
 $('xBack').onclick=backToMenu;
 /* ---------- таймер занять (рахує, лише поки екран показано) ---------- */
-const GOAL_SEC=3*3600;
+const GOALS=[1800,3600,5400,7200,9000,10800,14400,18000]; // варіанти «Бажаного часу занять»
+const goal=()=>(S&&GOALS.includes(S.goal))?S.goal:3*3600;
+const goalLbl=x=>{const h=Math.floor(x/3600),m=Math.floor(x/60)%60;return [h?h+' год':'',m?m+' хв':''].filter(Boolean).join(' ')};
 // кожен пристрій рахує свій час, загальний = сума; при синхронізації беремо максимум по кожному пристрою
 const DEV=(()=>{try{let d=localStorage.getItem('greeklog.dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('greeklog.dev',d)}return d}catch(e){return 'dev'}})();
 function normTime(x){if(!x||!x.date)return null;if(!x.dev)return {date:x.date,dev:{old:x.sec||0},rst:x.rst||0};return {date:x.date,dev:{...x.dev},rst:x.rst||0}}
@@ -1281,28 +1394,30 @@ function tday(){const t=today();S.time=normTime(S.time);if(!S.time||S.time.date!
 const daySecReal=dt=>dt===today()?tTotal():Object.values(hist()[dt]||{}).reduce((a,b)=>a+(b||0),0);
 const tTotal=()=>Object.values(tday().dev).reduce((a,b)=>a+(b||0),0);
 const fmtT=s=>Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function renderTimer(){if(!S)return;const s=tTotal(),f=Math.min(1,s/GOAL_SEC);
-  $('timerT').textContent=s<GOAL_SEC?fmtT(GOAL_SEC-s):'+'+fmtT(s-GOAL_SEC);
-  $('timer').classList.toggle('goal',s>=GOAL_SEC);$('timer').classList.toggle('paused',!timerOn())}
+function renderTimer(){if(!S)return;const s=tTotal(),f=Math.min(1,s/goal());
+  $('timerT').textContent=s<goal()?fmtT(goal()-s):'+'+fmtT(s-goal());
+  $('timer').classList.toggle('goal',s>=goal());$('timer').classList.toggle('paused',!timerOn())}
 // таймер іде, лише коли вікно GreekLOG активне (у фокусі) і ти щось робив за останні 5 хв
-const IDLE_MS=5*60*1000;let lastAct=Date.now();
-['pointerdown','pointermove','keydown','touchstart','wheel','scroll'].forEach(ev=>window.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+const IDLE_MS=2*60*1000;let lastAct=Date.now(); // 2 хв без дій — таймер на паузі
+['pointerdown','pointermove','keydown','touchstart','wheel','scroll','input'].forEach(ev=>window.addEventListener(ev,()=>{const idle=Date.now()-lastAct>=IDLE_MS;lastAct=Date.now();if(idle){tLast=Date.now();renderTimer()}},{passive:true,capture:true})); // при активності — одразу продовжує
 window.addEventListener('focus',()=>{lastAct=Date.now();tLast=Date.now();renderTimer()});window.addEventListener('blur',()=>renderTimer());
 const timerOn=()=>document.visibilityState==='visible'&&document.hasFocus()&&Date.now()-lastAct<IDLE_MS&&(!sb||!!user);
-let tLast=Date.now(),tSaved=0,tAcc=0,tPulled=0;
+let tLast=Date.now(),tSaved=0,tAcc=0,tPulled=0,eAcc=0;
 async function pullTime(){ // легка синхронізація лише таймера, щохвилини
   if(!sb||!user)return;try{const {data}=await sb.from('greeklog_state').select('time:data->time,timeHist:data->timeHist').eq('user_id',user.id).maybeSingle();
     if(data&&data.timeHist)S.timeHist=mergeHist(hist(),data.timeHist);if(data&&data.time){S.time=mergeTime(tday(),data.time);renderTimer()}}catch(e){}
 }
 setInterval(()=>{const now=Date.now(),dt=Math.min(3000,now-tLast);tLast=now;if(!S)return;
+  if(timerOn()&&inExercise()){exDayN();const t=S.exDay.t=S.exDay.t||{};eAcc+=dt;if(eAcc>=1000){t[DEV]=(t[DEV]||0)+Math.floor(eAcc/1000);eAcc%=1000}}
+  renderExTime();
   if(timerOn()){const d=tday();tAcc+=dt;if(tAcc>=1000){d.dev[DEV]=(d.dev[DEV]||0)+Math.floor(tAcc/1000);tAcc%=1000}
     if(now-tPulled>60000){tPulled=now;pullTime()}
     if(now-tSaved>30000){tSaved=now;save()}}
   renderTimer()},1000);
 document.addEventListener('visibilitychange',()=>{tLast=Date.now();if(!S)return;if(document.visibilityState==='hidden')save();else{tPulled=0}renderTimer()});
-function renderTimerDlg(){const s=tTotal(),left=GOAL_SEC-s,f=x=>`${Math.floor(x/3600)} год ${Math.floor(x/60)%60} хв`;
-  $('tdSpent').textContent=f(s);$('tdBar').style.width=Math.min(100,s/GOAL_SEC*100)+'%';
-  $('tdLeft').textContent=left>0?`До денної мети 3 год лишилось ${f(left)}`:'Денну мету 3 години виконано 🎉'}
+function renderTimerDlg(){const s=tTotal(),left=goal()-s,f=x=>`${Math.floor(x/3600)} год ${Math.floor(x/60)%60} хв`;
+  $('tdSpent').textContent=f(s);$('tdBar').style.width=Math.min(100,s/goal()*100)+'%';
+  $('tdLeft').textContent=left>0?`До денної мети ${goalLbl(goal())} лишилось ${f(left)}`:'Денну мету виконано 🎉'}
 $('timer').onclick=()=>{renderTimerDlg();$('tdReset').textContent='Обнулити';$('tdReset').dataset.sure='';$('dlgTimer').showModal()};
 $('tdReset').onclick=()=>{const b=$('tdReset');
   if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Точно обнулити?';return}
@@ -1341,9 +1456,13 @@ function themeSet(t){try{localStorage.setItem('greeklog.theme',t)}catch(e){}
   $('themeVal').textContent={auto:'Як у системі',light:'Світла',dark:'Темна'}[t]}
 $('themeSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(b){themeSet(b.dataset.t);$('dlgTheme').close()}};
 $('openTheme').onclick=()=>$('dlgTheme').showModal();
+function renderGoal(){const g=goal();$('goalVal').textContent=goalLbl(g);
+  $('goalSeg').innerHTML=GOALS.map(x=>`<button data-g="${x}" role="radio" aria-checked="${x===g}" class="${x===g?'on':''}">${goalLbl(x)}</button>`).join('')}
+$('openGoal').onclick=()=>{renderGoal();$('dlgGoal').showModal()};
+$('goalSeg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.goal=+b.dataset.g;save();renderGoal();renderTimer();if(typeof renderStats==='function'&&!$('vStats').hidden)renderStats();$('dlgGoal').close();toast('Бажаний час: '+goalLbl(S.goal))};
 themeSet(themeGet());
 const sView=a=>{$('sList').hidden=a;$('sAbout').hidden=!a;$('sBack').hidden=!a;$('sTitle').textContent=a?'Про додаток':'Налаштування'};
-$('gear').onclick=()=>{sView(false);syncInfo();renderAccount();$('dlg').showModal()};
+$('gear').onclick=()=>{sView(false);syncInfo();renderAccount();renderGoal();$('dlg').showModal()};
 $('syncDict').onclick=()=>runSync();
 $('openAbout').onclick=()=>sView(true);
 $('sBack').onclick=()=>sView(false);
@@ -1353,6 +1472,11 @@ $('no').onclick=()=>answer(false);
 $('undo').onclick=undo;
 $('yes').onclick=()=>answer(true);
 document.addEventListener('keydown',e=>{
+  // Навчання: пробіл / Enter натискає «Далі» (або «Перевірити»)
+  if(!document.querySelector('dialog[open]')&&!$('vLearn').hidden&&(e.key===' '||e.key==='Enter')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    const b=!$('lEx').hidden?$('xNext'):!$('lBuild').hidden?$('bCheck'):null;
+    if(b&&!b.hidden&&!b.disabled){e.preventDefault();document.activeElement.blur&&document.activeElement.blur();b.click()}
+    return}
   if(document.querySelector('dialog[open]')||$('vHome').hidden||!S.day)return;
   if((e.key==='Backspace'||(e.key==='z'&&(e.metaKey||e.ctrlKey)))&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo();return}
   if(!S.day.queue.length)return;
@@ -1381,6 +1505,11 @@ if(!ONLINE_HOST&&!catOf('tab:🤝 Представлення')){
   const ids=new Set(S.words.map(w=>w.id));
   for(const [g,u,n] of P){const w={...mkWord(g,u,n,''),cat:'tab:🤝 Представлення',src:'t:🤝 Представлення'};if(!ids.has(w.id)){ids.add(w.id);S.words.push(w)}}
   S.days={};S.day=null;save();
+}
+// превʼю: для перевірки — сьогодні всі 7 вправ «пройдені», таймер вправ 38 хв 12 с
+if(!ONLINE_HOST&&(!S.exDay||S.exDay.date!==today()||!S.exDay.t)){
+  const n={},r={};for(const m of MODES){n[m.id]=m.q;r[m.id]=m.q-(m.id==='gender'?2:m.id==='gap'?1:0)}
+  S.exDay={date:today(),n,r,t:{demo:38*60+12}};save();
 }
 render();renderAccount();
 gate('loading');
@@ -1557,6 +1686,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .topts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
 .topts button{display:flex;align-items:center;gap:14px;font:inherit;font-size:17px;min-height:56px;padding:0 18px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);cursor:pointer;text-align:left}
 .topts button svg{width:22px;height:22px;flex:none;color:var(--mute)}
+.topts.g2{display:grid;grid-template-columns:1fr 1fr}
+.topts.g2 button{justify-content:center}
+.gnote{margin:0 0 12px;font-size:14px}
 .topts button.on{border-color:var(--accent);background:var(--accent-soft)}
 .topts button.on svg{color:var(--accent)}
 @media (hover:hover){.topts button:not(.on):hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}}
