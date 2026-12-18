@@ -312,8 +312,13 @@ body.locked{overflow:hidden}
 .extime{display:inline-flex;align-items:center;gap:5px;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .extime svg{width:15px;height:15px}
 .extime i{font-style:normal}
-.extime+.lcount{margin-left:6px}
+.lhead .lcount{justify-self:end;margin-right:4px;line-height:28px} /* кількість — поруч із таймером */
+.lhead b,.lhead .lcount,.lhead .extime{align-self:center}
+.lhead .extime{line-height:1;height:28px;box-sizing:border-box}
+.lhead .ico svg{display:block}
+.lhead .extime{justify-self:end} /* таймер — у кутку */
 .extime.paused{opacity:.55}
+@media (max-width:440px){.lhead{gap:3px}.extime{padding:3px 8px}} /* трохи щільніше, щоб назва вправи вміщалась в один рядок */
 .bprompt{font-size:clamp(20px,5vw,26px);font-weight:500;line-height:1.3;padding:0}
 .bans{min-height:76px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:12px;border:2px dashed var(--line);border-radius:16px}
 .bans.ok{border-color:var(--ok);border-style:solid}
@@ -399,7 +404,7 @@ body.locked{overflow:hidden}
         <div class="menu" id="lModes"></div>
       </div>
       <div id="lBuild" hidden>
-        <div class="lhead"><button class="ico" id="bBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="bTitle">Склади фразу</b><span class="extime" id="bTime" title="Час на вправи сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><i></i></span><span class="lcount" id="bCount"></span></div>
+        <div class="lhead"><button class="ico" id="bBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="bTitle">Склади фразу</b><span class="lcount" id="bCount"></span><span class="extime" id="bTime" title="Час на вправи сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><i></i></span></div>
         <div class="bprompt" id="bPrompt"></div>
         <div class="bans" id="bAns"></div>
         <div class="bdone" id="bDone" hidden></div>
@@ -407,7 +412,7 @@ body.locked{overflow:hidden}
         <div class="bacts"><button class="primary" id="bCheck">Перевірити</button><button class="sec" id="bHome" hidden>Повернутися в головне меню</button></div>
       </div>
       <div id="lEx" hidden>
-        <div class="lhead"><button class="ico" id="xBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="xTitle"></b><span class="extime" id="xTime" title="Час на вправи сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><i></i></span><span class="lcount" id="xCount"></span></div>
+        <div class="lhead"><button class="ico" id="xBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="xTitle"></b><span class="lcount" id="xCount"></span><span class="extime" id="xTime" title="Час на вправи сьогодні"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><i></i></span></div>
         <div class="xq" id="xQ"></div>
         <div class="xopts" id="xOpts"></div>
         <div class="bres xres" id="xRes" hidden></div>
@@ -521,8 +526,12 @@ ul.list li span{color:var(--mute);text-align:end}
 <dialog id="dlgGoal">
   <div class="dlg">
     <div class="sh"><h2 tabindex="-1" autofocus>Бажаний час занять</h2><button class="x-btn" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <p class="muted gnote">Скільки часу на день таймер відраховує до нуля.</p>
-    <div class="topts g2" id="goalSeg" role="radiogroup" aria-label="Бажаний час занять"></div>
+    <div class="gbody"><h3 class="gh">Загальний час</h3>
+    <p class="muted gnote">Скільки всього ти хочеш займатися за день — і з картками, і з вправами. Таймер угорі відраховує цей час до нуля. Час іде, лише поки застосунок відкритий і ти щось робиш: якщо вікно неактивне або 2 хвилини без дій — таймер на паузі. У статистиці день стає зеленим, коли мету виконано.</p>
+    <div class="topts g2" id="goalSeg" role="radiogroup" aria-label="Загальний час"></div>
+    <h3 class="gh">Час на вправи</h3>
+    <p class="muted gnote" id="exGoalNote"></p>
+    <div class="topts g3" id="exGoalSeg" role="radiogroup" aria-label="Час на вправи"></div></div>
   </div>
 </dialog>
 <dialog id="dlgTheme">
@@ -578,7 +587,7 @@ ul.list li span{color:var(--mute);text-align:end}
       <button class="mrow" id="syncDict"><span class="mt"><span>Синхронізувати словник</span><small id="sdInfo"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></button>
     </div>
     <div class="menu themebox">
-      <button class="mrow" id="openGoal"><span>Бажаний час занять</span><span class="mval"><span id="goalVal"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <button class="mrow" id="openGoal"><span>Бажаний час занять</span><span class="mval"><span id="goalVal" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="mrow" id="openTheme"><span>Тема</span><span class="mval"><span id="themeVal"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     </div>
     <div class="menu" style="margin-top:12px">
@@ -605,7 +614,7 @@ ul.list li span{color:var(--mute);text-align:end}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
-const VERSION='0.2.6';
+const VERSION='0.2.7';
 const INT=[0,1,3,7,14,30];
 const KEY='greeklog.v1';
 
@@ -1058,10 +1067,23 @@ const MODES=[
   {id:'choose',ico:'🔤',title:'Вибери переклад',desc:'Слово і 4 варіанти',q:25,kind:'mcq',src:'w'},
   {id:'gender',ico:'🏷️',title:'Рід іменника',desc:'ο, η чи το?',q:25,kind:'mcq',src:'n'},
   {id:'conj',ico:'🔁',title:'Відмінювання',desc:'Обери форму дієслова',q:25,kind:'mcq',src:'v'},
-  {id:'gap',ico:'🕳️',title:'Встав пропущене слово',desc:'Фраза з пропуском',q:25,kind:'mcq',src:'p'},
+  {id:'gap',ico:'🕳️',title:'Пропущене слово',desc:'Фраза з пропуском',q:25,kind:'mcq',src:'p'},
   {id:'dict',ico:'🎙️',title:'Диктант',desc:'Прослухай і склади фразу',q:25,kind:'build',src:'p'},
 ];
 const modeOf=id=>MODES.find(m=>m.id===id);
+/* ---- час на вправи і автоматична кількість питань ---- */
+const EXGOALS=[900,1200,1800,2700,3600,5400];
+const exGoal=()=>(S&&EXGOALS.includes(S.exGoal))?Math.min(S.exGoal,goal()):Math.min(2700,goal());
+const RATE0=2700/175; // за замовчуванням: 25 питань × 7 вправ ≈ 45 хв
+function exRate(){ // сек на одне питання — за останні до 3 днів, коли пройдено всі вправи
+  const h=S.exHist||{},days=Object.keys(h).filter(d=>d<today()&&h[d].full&&h[d].sec>60&&h[d].q).sort().slice(-3);
+  if(!days.length)return null;let sec=0,n=0;for(const d of days){sec+=h[d].sec;n+=h[d].q*MODES.length}return sec/n}
+function calcQ(prev,smooth){const r=exRate()||RATE0;let q=exGoal()/(MODES.length*r);
+  if(smooth&&prev)q=Math.max(prev*0.7,Math.min(prev*1.3,q)); // не більше ±30% за день
+  return Math.max(10,Math.min(60,Math.round(q/5)*5))}
+function exQ(){if(!S)return 25;const t=today();if(S.exQ&&S.exQ.date===t)return S.exQ.q;
+  const prev=S.exQ&&S.exQ.q;S.exQ={date:t,base:prev||0,q:calcQ(prev,!!(prev&&exRate()))};return S.exQ.q}
+MODES.forEach(m=>Object.defineProperty(m,'q',{get:exQ,enumerable:true}));
 const MICO={"build": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19.44 7.85c-.05.32.06.65.29.88l1.57 1.57a2.4 2.4 0 0 1 0 3.4l-1.61 1.62a.98.98 0 0 1-.84.27c-.47-.07-.8-.48-.97-.92a2.5 2.5 0 1 0-3.21 3.21c.44.17.85.5.92.97a.98.98 0 0 1-.27.84l-1.61 1.6a2.4 2.4 0 0 1-3.41 0l-1.57-1.56a1.03 1.03 0 0 0-.87-.29c-.5.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.47-.18.9-.53.97-1.02a1.03 1.03 0 0 0-.29-.87L2.7 13.7a2.4 2.4 0 0 1 0-3.4l1.53-1.53c.24-.24.58-.35.92-.3.51.08.87.53 1.07 1.01a2.5 2.5 0 1 0 3.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92L10.3 2.7a2.4 2.4 0 0 1 3.4 0l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.47.18-.9.53-.97 1.02Z\"/></svg>", "listen": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/></svg>", "choose": "<svg viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"12\" y=\"14.6\" text-anchor=\"middle\" font-size=\"7.2\" font-weight=\"800\" font-family=\"Inter,system-ui,sans-serif\" fill=\"currentColor\">ABC</text></svg>", "gender": "<svg viewBox=\"0 0 24 24\"><text x=\"12\" y=\"15.5\" text-anchor=\"middle\" font-size=\"8.4\" font-weight=\"700\" font-family=\"Inter,system-ui,sans-serif\" fill=\"currentColor\">ο,η,το</text></svg>", "conj": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/></svg>", "gap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20h9\"/><path d=\"M16.38 3.62a2.12 2.12 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z\"/></svg>", "dict": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><path d=\"M12 19v3\"/></svg>"};
 const toks=s=>s.trim().split(/\s+/).filter(Boolean);
 const normTok=t=>norm(t).replace(/[.,;!?·«»"“”—–-]+$/,'').replace(/^[«"“(]+/,'');
@@ -1082,7 +1104,13 @@ const verbPool=()=>wordPool().filter(w=>w.tense);
 function poolFor(m){const s=modeOf(m).src;return s==='p'?phrasePool():s==='n'?nounPool():s==='v'?verbPool():wordPool()}
 /* spaced repetition per exercise */
 function exStore(m){if(m==='build'){S.build=S.build||{};return S.build}S.ex=S.ex||{};return S.ex[m]=S.ex[m]||{}}
-function exDayN(){const t=today();if(!S.exDay||S.exDay.date!==t)S.exDay={date:t,n:{},r:{}};S.exDay.r=S.exDay.r||{};return S.exDay.n}
+function exDayN(){const t=today();
+  if(!S.exDay||S.exDay.date!==t){const o=S.exDay;
+    if(o&&o.date&&o.t){const q=o.q||25,sec=Object.values(o.t).reduce((a,b)=>a+(+b||0),0); // архів дня для підлаштування кількості
+      S.exHist=S.exHist||{};S.exHist[o.date]={sec,q,full:MODES.every(m=>((o.n||{})[m.id]||0)>=q)};
+      const ks=Object.keys(S.exHist).sort();while(ks.length>14)delete S.exHist[ks.shift()]}
+    S.exDay={date:t,n:{},r:{},q:exQ()}}
+  S.exDay.r=S.exDay.r||{};return S.exDay.n}
 const exDayR=()=>(exDayN(),S.exDay.r);
 // окремий таймер вправ: іде лише всередині вправи (не на екрані «Готово!»), з тими ж правилами паузи, що й головний
 const exSec=()=>{exDayN();const t=S.exDay.t||{};return Object.values(t).reduce((a,b)=>a+(+b||0),0)};
@@ -1173,7 +1201,8 @@ function buildMenu(){
     const info=!has?'Немає даних — синхронізуй словник':full?'Готово на сьогодні':m.desc;
     const rr=Math.min(exDayR()[m.id]||0,m.q),right=full?`<span class="lprog ok${rr<m.q?' part':''}" title="Правильних відповідей">✓ ${rr}/${m.q}</span>`:has?`<span class="lprog">${done}/${m.q}</span>`:'';
     return `<button class="mrow lmode${full?' full':''}" data-m="${m.id}"><span class="lico li-${m.id}">${MICO[m.id]}</span><span class="mt"><span>${esc(m.title)}</span><small>${esc(info)}</small></span>${right}</button>`}).join('');
-  const et=exSec();$('lPlan').textContent=doneModes===MODES.length&&et?`Усі вправи виконано за ${fmtDur(et)} 🎉`:`План на день ≈ 35–45 хв · виконано ${doneModes} з ${MODES.length}`+(et?` · ⏱ ${fmtDur(et)}`:'');
+  const et=exSec(),SWI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>';
+  $('lPlan').innerHTML=doneModes===MODES.length&&et?`Усі вправи виконано за ${fmtDur(et)} 🎉`:`План ≈ ${goalLbl(exGoal())} · Виконано ${doneModes} з ${MODES.length}`+(et?` · ${SWI}${fmtClock(et)}`:'');
 }
 $('lModes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=modeOf(b.dataset.m);m.kind==='build'?startBuild(m.id,false):startEx(m.id,false)};
 const backToMenu=()=>{$('lBuild').hidden=true;$('lEx').hidden=true;$('lMenu').hidden=false;try{speechSynthesis.cancel()}catch(e){}buildMenu()};
@@ -1456,10 +1485,16 @@ function themeSet(t){try{localStorage.setItem('greeklog.theme',t)}catch(e){}
   $('themeVal').textContent={auto:'Як у системі',light:'Світла',dark:'Темна'}[t]}
 $('themeSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(b){themeSet(b.dataset.t);$('dlgTheme').close()}};
 $('openTheme').onclick=()=>$('dlgTheme').showModal();
-function renderGoal(){const g=goal();$('goalVal').textContent=goalLbl(g);
-  $('goalSeg').innerHTML=GOALS.map(x=>`<button data-g="${x}" role="radio" aria-checked="${x===g}" class="${x===g?'on':''}">${goalLbl(x)}</button>`).join('')}
+function renderGoal(){const g=goal(),e=exGoal();$('goalVal').textContent=`${goalLbl(g)} · вправи ${goalLbl(e)}`;
+  $('goalSeg').innerHTML=GOALS.map(x=>`<button data-g="${x}" role="radio" aria-checked="${x===g}" class="${x===g?'on':''}">${goalLbl(x)}</button>`).join('');
+  $('exGoalSeg').innerHTML=EXGOALS.map(x=>`<button data-e="${x}" role="radio" aria-checked="${x===e}" class="${x===e?'on':''}" ${x>g?'disabled':''}>${x/60} хв</button>`).join('');
+  $('exGoalNote').innerHTML=`Скільки з цього часу піде на вправи в «Навчанні». Решта — на картки: <b>${goalLbl(Math.max(0,g-e))||'0 хв'}</b>.<br>Під цей час застосунок сам підбирає кількість питань: дивиться, скільки ти витрачав на вправи за останні 3 дні, і додає або прибирає питання, щоб вкластися в цей час. Окремий таймер вправ видно в шапці кожної вправи.<br>Сьогодні — <b>${exQ()} питань</b> у кожній вправі.`}
 $('openGoal').onclick=()=>{renderGoal();$('dlgGoal').showModal()};
-$('goalSeg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.goal=+b.dataset.g;save();renderGoal();renderTimer();if(typeof renderStats==='function'&&!$('vStats').hidden)renderStats();$('dlgGoal').close();toast('Бажаний час: '+goalLbl(S.goal))};
+$('goalSeg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.goal=+b.dataset.g;goalChanged();toast('Загальний час: '+goalLbl(S.goal))};
+$('exGoalSeg').onclick=e=>{const b=e.target.closest('[data-e]');if(!b||b.disabled)return;S.exGoal=+b.dataset.e;goalChanged();toast('Час на вправи: '+goalLbl(S.exGoal))};
+function goalChanged(){if(S.exQ&&S.exQ.date===today()){const b=S.exQ.base;S.exQ.q=calcQ(b,!!(b&&exRate()))} // нова мета — кількість одразу перераховується
+  if(S.exDay&&S.exDay.date===today())S.exDay.q=exQ();
+  save();renderGoal();renderTimer();if(typeof renderStats==='function'&&!$('vStats').hidden)renderStats();if(!$('vLearn').hidden&&!$('lMenu').hidden)buildMenu()}
 themeSet(themeGet());
 const sView=a=>{$('sList').hidden=a;$('sAbout').hidden=!a;$('sBack').hidden=!a;$('sTitle').textContent=a?'Про додаток':'Налаштування'};
 $('gear').onclick=()=>{sView(false);syncInfo();renderAccount();renderGoal();$('dlg').showModal()};
@@ -1698,6 +1733,18 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .topts button svg{width:22px;height:22px;flex:none;color:var(--mute)}
 .topts.g2{display:grid;grid-template-columns:1fr 1fr}
 .topts.g2 button{justify-content:center}
+.topts.g3{display:grid;grid-template-columns:1fr 1fr 1fr}
+.topts.g3 button{justify-content:center;min-height:48px;font-size:16px;padding:0 8px;white-space:nowrap}
+.topts button:disabled{opacity:.35;cursor:default}
+.gnote{line-height:1.45}
+#dlgGoal .gbody{max-height:calc(100dvh - 210px);overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px 6px}
+#dlgGoal .gbody{scrollbar-width:none;-ms-overflow-style:none}
+#dlgGoal .gbody::-webkit-scrollbar{display:none;width:0;height:0} /* без повзунка */
+#dlgGoal .topts button{min-height:46px;font-size:16px}
+#dlgGoal .topts{gap:8px}
+.gnote b{color:var(--ink);font-weight:600}
+.gh{font-size:15px;font-weight:600;margin:14px 0 2px}
+.gh:first-of-type{margin-top:2px}
 .gnote{margin:0 0 12px;font-size:14px}
 .topts button.on{border-color:var(--accent);background:var(--accent-soft)}
 .topts button.on svg{color:var(--accent)}
@@ -1711,6 +1758,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .side:has(.say) .txt{padding-left:40px;padding-right:40px}
 /* ===== крок 3: Навчання ===== */
 #lPlan{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:13px}
+#lPlan{white-space:nowrap;font-variant-numeric:tabular-nums;gap:5px}
+#lPlan svg{width:14px;height:14px;flex:none;color:var(--mute)}
 #lModes{background:transparent;border:0;box-shadow:none;padding:0;gap:10px}
 #lModes .mrow{background:var(--card);border-color:var(--line);border-radius:16px;min-height:76px;box-shadow:0 2px 10px var(--sh);transition:transform .12s,box-shadow .12s}
 @media (hover:hover){#lModes .mrow:hover{transform:translateY(-1px);box-shadow:0 6px 18px var(--sh)}}
