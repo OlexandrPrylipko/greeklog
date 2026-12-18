@@ -1,7 +1,7 @@
 // GreekLOG service worker — bump VERSION on every release
-const VERSION = '0.2.7';
+const VERSION = '0.2.8';
 const CACHE = 'greeklog-' + VERSION;
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-64.png', './icon-180.png', './icon-192.png', './icon-512.png'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-64.png', './icon-180.png', './icon-192.png', './icon-512.png', './onb-1-l.webp', './onb-1-d.webp', './onb-2-l.webp', './onb-2-d.webp', './onb-3-l.webp', './onb-3-d.webp', './onb-4-l.webp', './onb-4-d.webp'];
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
 const CDN = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com']; // бібліотека синхронізації і шрифт — у кеш, щоб працювало офлайн
 
